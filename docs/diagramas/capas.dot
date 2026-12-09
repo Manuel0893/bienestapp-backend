@@ -1,0 +1,59 @@
+digraph G { rankdir=LR; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=9, fillcolor="#F3EBDD"]; edge [color="#555555", arrowhead=vee]; nodesep=0.2; ranksep=1.2;
+subgraph cluster_p { label="Http/Controllers/Panel"; style=rounded; fontname="Helvetica";
+CasoAccionController;
+CasoController;
+CasoIdentidadController;
+DashboardController;
+LlamadaCasoController;
+NotaClinicaController;
+OrientacionIaController;
+TurnoController;
+}
+subgraph cluster_a { label="Http/Controllers/Api"; style=rounded; fontname="Helvetica";
+AccesoDemoController;
+AsistenteController;
+AyudaController;
+CatalogoController;
+CheckInController;
+ConsentimientoController;
+ContactoController;
+CuentaController;
+OtpController;
+PerfilController;
+RegistroController;
+}
+subgraph cluster_s { label="Services"; style=rounded; fontname="Helvetica";
+AlertaContactosService [fillcolor="#EEF3F9"];
+AsistenteService [fillcolor="#EEF3F9"];
+CasoService [fillcolor="#EEF3F9"];
+CheckInService [fillcolor="#EEF3F9"];
+ConsentimientoService [fillcolor="#EEF3F9"];
+ContactoConfianzaService [fillcolor="#EEF3F9"];
+DerivacionService [fillcolor="#EEF3F9"];
+EliminacionCuentaService [fillcolor="#EEF3F9"];
+EstadisticasPanelService [fillcolor="#EEF3F9"];
+JornadaLaboral [fillcolor="#EEF3F9"];
+OrientacionService [fillcolor="#EEF3F9"];
+OtpService [fillcolor="#EEF3F9"];
+ProfesionalService [fillcolor="#EEF3F9"];
+PurgaDatosService [fillcolor="#EEF3F9"];
+RegistroUsuarioService [fillcolor="#EEF3F9"];
+ResumenPanelService [fillcolor="#EEF3F9"];
+TriajeService [fillcolor="#EEF3F9"];
+}
+subgraph cluster_j { label="Jobs y comandos"; style=rounded; fontname="Helvetica";
+AlertarContactosDeConfianza [fillcolor="#E4F1E4"];
+GenerarOrientacionIa [fillcolor="#E4F1E4"];
+LimpiarCodigosOtp [fillcolor="#E4F1E4"];
+PurgarCuentasEliminadas [fillcolor="#E4F1E4"];
+RegistrarCheckInsOmitidos [fillcolor="#E4F1E4"];
+}
+subgraph cluster_po { label="Policies"; style=rounded; fontname="Helvetica";
+CasoPolicy [fillcolor="#E8E4F3"];
+OrientacionIaPolicy [fillcolor="#E8E4F3"];
+TurnoPolicy [fillcolor="#E8E4F3"];
+}
+CasoAccionController -> CasoService;
+CasoIdentidadController -> RegistroUsuarioService;
+NotaClinicaController -> CasoService;
+}

@@ -1,0 +1,63 @@
+digraph G { rankdir=LR; ranksep=0.5; node [shape=box, style="rounded,filled", fillcolor="#EEF3F9", fontname="Helvetica", fontsize=11]; edge [fontname="Helvetica", fontsize=8, color="#555555"]; splines=true; nodesep=0.3;
+subgraph "cluster_Catálogos" { label="Catálogos"; fontname="Helvetica"; style="rounded"; color="#999999";
+Region [fillcolor="#F3EBDD"];
+Comuna [fillcolor="#F3EBDD"];
+Rubro [fillcolor="#F3EBDD"];
+TipoConsentimiento [fillcolor="#F3EBDD"];
+Motivo [fillcolor="#F3EBDD"];
+DestinoDerivacion [fillcolor="#F3EBDD"];
+}
+subgraph "cluster_Personas de la app" { label="Personas de la app"; fontname="Helvetica"; style="rounded"; color="#999999";
+AppUser [fillcolor="#E4F1E4"];
+Identidad [fillcolor="#E4F1E4"];
+Dispositivo [fillcolor="#E4F1E4"];
+Consentimiento [fillcolor="#E4F1E4"];
+Contacto [fillcolor="#E4F1E4"];
+CheckIn [fillcolor="#E4F1E4"];
+OtpCodigo [fillcolor="#E4F1E4"];
+PurgaCuenta [fillcolor="#E4F1E4"];
+}
+subgraph "cluster_Equipo profesional" { label="Equipo profesional"; fontname="Helvetica"; style="rounded"; color="#999999";
+User [fillcolor="#E8E4F3"];
+Profesional [fillcolor="#E8E4F3"];
+Turno [fillcolor="#E8E4F3"];
+}
+subgraph "cluster_Casos" { label="Casos"; fontname="Helvetica"; style="rounded"; color="#999999";
+Caso [fillcolor="#F6E3E3"];
+CasoEvento [fillcolor="#F6E3E3"];
+NotaClinica [fillcolor="#F6E3E3"];
+LlamadaCaso [fillcolor="#F6E3E3"];
+}
+subgraph "cluster_IA" { label="IA"; fontname="Helvetica"; style="rounded"; color="#999999";
+OrientacionIa [fillcolor="#E1F0F4"];
+ConversacionIa [fillcolor="#E1F0F4"];
+MensajeIa [fillcolor="#E1F0F4"];
+}
+Comuna -> AppUser [fontsize=8];
+Rubro -> AppUser [fontsize=8];
+AppUser -> CheckIn [fontsize=8];
+AppUser -> ConversacionIa [fontsize=8];
+AppUser -> Caso [fontsize=8];
+AppUser -> Consentimiento [fontsize=8];
+AppUser -> Dispositivo [fontsize=8];
+AppUser -> Contacto [fontsize=8];
+User -> Caso [fontsize=8];
+Caso -> CasoEvento [fontsize=8];
+Caso -> NotaClinica [fontsize=8];
+Caso -> OrientacionIa [fontsize=8];
+Caso -> LlamadaCaso [fontsize=8];
+Caso -> Motivo [fontsize=8];
+User -> CasoEvento [fontsize=8];
+DestinoDerivacion -> CasoEvento [fontsize=8];
+Region -> Comuna [fontsize=8];
+Comuna -> DestinoDerivacion [fontsize=8];
+TipoConsentimiento -> Consentimiento [fontsize=8];
+ConversacionIa -> MensajeIa [fontsize=8];
+User -> LlamadaCaso [fontsize=8];
+User -> NotaClinica [fontsize=8];
+CheckIn -> OrientacionIa [fontsize=8];
+User -> OrientacionIa [fontsize=8];
+User -> Profesional [fontsize=8];
+Profesional -> Turno [fontsize=8];
+AppUser -> Identidad [style=dashed, color="#B00020", label="codigo_interno", fontcolor="#B00020", arrowhead=none];
+}
