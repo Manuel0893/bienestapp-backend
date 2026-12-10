@@ -41,7 +41,7 @@ export default function Welcome() {
 
     return (
         <>
-            <Head title="Bienestar para equipos de trabajo" />
+            <Head title="Seguimiento y prevención del bienestar integral" />
             <div className="min-h-screen bg-background text-foreground">
                 <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
                     <nav className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
@@ -71,15 +71,23 @@ export default function Welcome() {
 
                 <main className="mx-auto max-w-5xl space-y-16 px-4 py-12">
                     <section className="space-y-4 text-center">
+                        <p className="text-sm font-medium tracking-wide text-teal-600 uppercase">
+                            Programa de seguimiento y prevención
+                        </p>
                         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                            Seguimiento de bienestar para personas trabajadoras
+                            {name}: bienestar integral de la persona trabajadora
                         </h1>
                         <p className="mx-auto max-w-2xl text-muted-foreground">
-                            {name} conecta un check-in diario con un equipo
+                            {name} es un programa para el seguimiento y la
+                            prevención del bienestar integral de quienes
+                            trabajan. Conecta un check-in diario con un equipo
                             profesional que acompaña a quien lo necesita, y
                             apoya la gestión de cada caso con la institución de
                             prevención que corresponda (ACHS, Mutual de
                             Seguridad CChC o IST).
+                        </p>
+                        <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
+                            Versión preliminar, en etapa de pruebas.
                         </p>
                         <div className="flex flex-wrap justify-center gap-3">
                             {!auth.user && (
@@ -117,9 +125,9 @@ export default function Welcome() {
                             ))}
                         </ol>
                         <p className="text-sm text-muted-foreground">
-                            Quienes trabajan en la escuela usan la app móvil;
-                            los profesionales y supervisores ingresan a este
-                            panel con su correo y contraseña. La empresa o el
+                            Las personas trabajadoras usan la app móvil; los
+                            profesionales y supervisores ingresan a este panel
+                            con su correo y contraseña. La empresa o el
                             empleador nunca ve las respuestas individuales.
                         </p>
                     </section>

@@ -32,7 +32,20 @@ Si alguna vez estuvo en un lugar compartido, rota sus claves.
 
 ## 4. Cuentas
 
-- El registro público (`/register`) está **cerrado**; responde 404.
+- El registro público (`/register`) no existe; responde 404. Tampoco hay passkeys: se entra con correo y contraseña.
+- **Roles:** `administrador` (gestiona cuentas y catálogos; no tiene ficha profesional, así que no ve casos ni datos clínicos),
+  supervisor (profesional con `es_supervisor`) y profesional.
+- **Primera cuenta:** `php artisan panel:crear-administrador correo@dominio.cl "Nombre Apellido"`. Solo funciona mientras no
+  exista ningún administrador y envía el enlace para elegir la contraseña.
+- **Gestión de cuentas:** el administrador usa Panel > Usuarios (crear con invitación por correo, desactivar y reactivar, dar o
+  quitar supervisor, restablecer el 2FA, reenviar el enlace) y Panel > Auditoría (quién hizo qué y cuándo, tabla `auditoria_cuentas`).
+  El sistema no deja desactivar la propia cuenta ni al último administrador activo.
+- **Acceso excepcional a casos:** el administrador no ve casos por defecto. Desde su dashboard puede abrir un acceso de solo
+  lectura indicando un motivo (mínimo 20 caracteres); dura `PANEL_ACCESO_EXCEPCIONAL_MINUTOS` (60 por defecto), se puede terminar
+  antes y no se abre otro mientras haya uno vigente. Quedan en la auditoría la apertura, cada caso consultado y el cierre. Las
+  notas, llamadas, orientaciones e identidad siguen reservadas al profesional asignado, y el registro por persona no se incluye.
+- **2FA obligatorio** para administradores y supervisores: hasta confirmarlo, el panel los redirige a Ajustes > Seguridad.
+- Una cuenta con `desactivado_at` no puede iniciar sesión, y si estaba conectada se le cierra la sesión.
 - Crea cada profesional con:
   `php artisan panel:crear-profesional correo@dominio.cl "Nombre Apellido" --registro-sis=XXXX [--supervisor] [--cupo=10]`.
 - Crea cada empresa o escuela con `php artisan organizacion:crear "Nombre" empresa|escuela` y entrega su código de invitación a las personas.

@@ -45,7 +45,7 @@ test('el periodo nunca dura menos de una semana y una fecha invalida se ignora',
 test('las metricas usan el periodo configurado por defecto y se puede cambiar a mano', function () {
     $this->travelTo('2027-04-15 10:00:00');
     config(['piloto.inicio' => '2027-03-01', 'piloto.dias' => 14]);
-    $supervisor = Profesional::factory()->create(['es_supervisor' => true])->user;
+    $supervisor = Profesional::factory()->supervisor()->create()->user;
 
     $this->actingAs($supervisor)->get(route('panel.metricas.index'))
         ->assertOk()

@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Panel\AccesoExcepcionalController;
+use App\Http\Controllers\Panel\AuditoriaController;
 use App\Http\Controllers\Panel\CasoAccionController;
 use App\Http\Controllers\Panel\CasoController;
 use App\Http\Controllers\Panel\CasoIdentidadController;
@@ -10,11 +12,12 @@ use App\Http\Controllers\Panel\NotaClinicaController;
 use App\Http\Controllers\Panel\OrientacionIaController;
 use App\Http\Controllers\Panel\RegistroController;
 use App\Http\Controllers\Panel\TurnoController;
+use App\Http\Controllers\Panel\UsuarioController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth', 'verified', 'dos-factores'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
     // Panel de profesionales: la autorización (ficha profesional) la aplican la política y el request.
@@ -44,6 +47,21 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('casos/{caso}/cerrar', [CasoAccionController::class, 'cerrar'])->name('casos.cerrar');
         Route::post('orientaciones/{orientacion}/revision', [OrientacionIaController::class, 'revisar'])->name('orientaciones.revision');
         Route::post('casos/{caso}/notas', [NotaClinicaController::class, 'store'])->name('casos.notas.store');
+
+        // Administración de cuentas: solo administradores (que no tienen acceso a los casos).
+        Route::middleware('administrador')->group(function () {
+            Route::get('usuarios', [UsuarioController::class, 'index'])->name('usuarios.index');
+            Route::post('usuarios', [UsuarioController::class, 'store'])->name('usuarios.store');
+            Route::post('usuarios/{usuario}/desactivar', [UsuarioController::class, 'desactivar'])->name('usuarios.desactivar');
+            Route::post('usuarios/{usuario}/reactivar', [UsuarioController::class, 'reactivar'])->name('usuarios.reactivar');
+            Route::post('usuarios/{usuario}/supervisor', [UsuarioController::class, 'otorgarSupervisor'])->name('usuarios.supervisor.otorgar');
+            Route::delete('usuarios/{usuario}/supervisor', [UsuarioController::class, 'retirarSupervisor'])->name('usuarios.supervisor.retirar');
+            Route::post('usuarios/{usuario}/restablecer-2fa', [UsuarioController::class, 'restablecerDosFactores'])->name('usuarios.restablecer-2fa');
+            Route::post('usuarios/{usuario}/reenviar-invitacion', [UsuarioController::class, 'reenviarInvitacion'])->name('usuarios.reenviar-invitacion');
+            Route::post('acceso-excepcional', [AccesoExcepcionalController::class, 'store'])->name('acceso-excepcional.store');
+            Route::delete('acceso-excepcional', [AccesoExcepcionalController::class, 'destroy'])->name('acceso-excepcional.destroy');
+            Route::get('auditoria', [AuditoriaController::class, 'index'])->name('auditoria.index');
+        });
     });
 });
 

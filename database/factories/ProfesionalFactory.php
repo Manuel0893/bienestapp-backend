@@ -29,11 +29,20 @@ class ProfesionalFactory extends Factory
     }
 
     /**
-     * Profesional que puede planificar la guardia.
+     * Profesional que puede planificar la guardia. Su cuenta ya tiene el 2FA confirmado, que el rol exige.
+     * Usa `supervisorSinDosFactores()` para probar justo la falta del segundo factor.
      */
     public function supervisor(): static
     {
         // `state` reemplaza atributos de la definición (como `{...base, es_supervisor: true}` en TS).
+        return $this->state(fn (): array => [
+            'es_supervisor' => true,
+            'user_id' => User::factory()->withTwoFactor(),
+        ]);
+    }
+
+    public function supervisorSinDosFactores(): static
+    {
         return $this->state(fn (): array => ['es_supervisor' => true]);
     }
 }

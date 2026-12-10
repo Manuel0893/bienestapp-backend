@@ -1,8 +1,11 @@
 <?php
 
 use App\Http\Middleware\CabecerasDeSeguridad;
+use App\Http\Middleware\EnsureCuentaActiva;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\RequiereDosFactores;
+use App\Http\Middleware\SoloAdministradores;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -29,7 +32,13 @@ return Application::configure(basePath: dirname(__DIR__))
         // Cabeceras de seguridad en el panel y en la API.
         $middleware->append(CabecerasDeSeguridad::class);
 
+        $middleware->alias([
+            'dos-factores' => RequiereDosFactores::class,
+            'administrador' => SoloAdministradores::class,
+        ]);
+
         $middleware->web(append: [
+            EnsureCuentaActiva::class,
             HandleAppearance::class,
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,

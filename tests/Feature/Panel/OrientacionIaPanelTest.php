@@ -49,7 +49,7 @@ test('avisa cuando la IA sugiere un nivel más grave que el del caso', function 
 });
 
 test('quien no es el asignado no recibe las orientaciones, ni siquiera un supervisor', function () {
-    $supervisor = Profesional::factory()->create(['es_supervisor' => true])->user;
+    $supervisor = Profesional::factory()->supervisor()->create()->user;
     $otro = Profesional::factory()->create()->user;
     [$caso] = iaPanelCaso(Profesional::factory()->create()->user);
     [$sinAsignar] = iaPanelCaso();
@@ -106,7 +106,7 @@ test('la decisión debe ser confirmar o descartar', function () {
 });
 
 test('quien no es el profesional asignado no puede revisar', function () {
-    $supervisor = Profesional::factory()->create(['es_supervisor' => true])->user;
+    $supervisor = Profesional::factory()->supervisor()->create()->user;
     $otro = Profesional::factory()->create()->user;
     [, $deOtro] = iaPanelCaso(Profesional::factory()->create()->user);
     [, $sinAsignar] = iaPanelCaso();

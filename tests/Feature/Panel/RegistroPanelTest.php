@@ -121,7 +121,7 @@ test('el detalle del caso incluye la semana y la nota solo la ve el profesional 
             ->where('registro_semanal.conteo.mal', 2));
 
     // Un supervisor puede ver el caso, pero no la nota escrita por la persona.
-    $supervisor = Profesional::factory()->create(['es_supervisor' => true])->user;
+    $supervisor = Profesional::factory()->supervisor()->create()->user;
 
     $this->actingAs($supervisor)->get(route('panel.casos.show', $caso))
         ->assertInertia(fn (Assert $page) => $page

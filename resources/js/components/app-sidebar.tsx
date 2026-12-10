@@ -5,6 +5,8 @@ import {
     ClipboardList,
     Inbox,
     LayoutGrid,
+    ScrollText,
+    Users,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
@@ -19,10 +21,12 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as auditoriaIndex } from '@/routes/panel/auditoria';
 import { index as casosIndex } from '@/routes/panel/casos';
 import { index as metricasIndex } from '@/routes/panel/metricas';
 import { index as registroIndex } from '@/routes/panel/registro';
 import { index as turnosIndex } from '@/routes/panel/turnos';
+import { index as usuariosIndex } from '@/routes/panel/usuarios';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
@@ -59,6 +63,19 @@ const metricasNavItem: NavItem = {
     icon: BarChart3,
 };
 
+// Solo para administradores.
+const usuariosNavItem: NavItem = {
+    title: 'Usuarios',
+    href: usuariosIndex(),
+    icon: Users,
+};
+
+const auditoriaNavItem: NavItem = {
+    title: 'Auditoría',
+    href: auditoriaIndex(),
+    icon: ScrollText,
+};
+
 export function AppSidebar() {
     const { auth } = usePage().props;
     const items = [
@@ -67,6 +84,7 @@ export function AppSidebar() {
             ? [casosNavItem, registroNavItem, turnosNavItem]
             : []),
         ...(auth.puedeVerMetricas ? [metricasNavItem] : []),
+        ...(auth.esAdministrador ? [usuariosNavItem, auditoriaNavItem] : []),
     ];
 
     return (

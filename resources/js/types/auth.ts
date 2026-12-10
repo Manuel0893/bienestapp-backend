@@ -16,14 +16,8 @@ export type Auth = {
     puedeVerCasos: boolean;
     /** Verdadero para supervisores (ver CasoPolicy::verEquipo): pueden ver las métricas del piloto. */
     puedeVerMetricas: boolean;
-};
-
-export type Passkey = {
-    id: number;
-    name: string;
-    authenticator: string | null;
-    created_at_diff: string;
-    last_used_at_diff: string | null;
+    /** Cuenta de administración: ve Usuarios y Auditoría. */
+    esAdministrador: boolean;
 };
 
 export type TwoFactorSetupData = {

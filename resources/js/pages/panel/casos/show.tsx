@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import { CasoAcciones } from '@/components/caso-acciones';
 import { CasoEstadoBadge } from '@/components/caso-estado-badge';
@@ -83,11 +83,20 @@ export default function CasoShow({
     destinatarios_llamada,
     emergencia,
 }: Props) {
+    const { auth } = usePage().props;
+
     return (
         <>
             <Head title={`Caso de ${caso.alias}`} />
 
             <div className="space-y-6 p-4">
+                {auth.esAdministrador && (
+                    <p className="rounded-md border border-amber-500/40 bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
+                        Estás viendo este caso con un acceso excepcional de solo
+                        lectura. Queda registrado en la auditoría.
+                    </p>
+                )}
+
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                         <Button

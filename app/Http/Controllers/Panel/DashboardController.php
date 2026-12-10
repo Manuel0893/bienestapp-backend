@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Panel;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\CasoResource;
 use App\Models\Caso;
+use App\Services\AccesoExcepcionalService;
 use App\Services\EstadisticasPanelService;
 use App\Services\ResumenPanelService;
 use Illuminate\Http\Request;
@@ -16,13 +17,22 @@ use Inertia\Response;
  */
 class DashboardController extends Controller
 {
-    public function __invoke(Request $request, ResumenPanelService $resumen, EstadisticasPanelService $estadisticas): Response
+    public function __invoke(Request $request, ResumenPanelService $resumen, EstadisticasPanelService $estadisticas, AccesoExcepcionalService $accesos): Response
     {
         $usuario = $request->user();
         $profesional = $usuario->profesional;
 
         if ($profesional === null) {
-            return Inertia::render('dashboard', ['resumen' => null, 'es_supervisor' => false]);
+            return Inertia::render('dashboard', [
+                'resumen' => null,
+                'es_supervisor' => false,
+                'es_administrador' => $usuario->esAdministrador(),
+                // Solo el administrador ve esto: si tiene un acceso excepcional abierto y cuándo vence.
+                'acceso_excepcional' => $usuario->esAdministrador() ? [
+                    'vence_at' => $accesos->vigente($usuario)?->vence_at->toIso8601String(),
+                    'minutos' => (int) config('panel.acceso_excepcional_minutos'),
+                ] : null,
+            ]);
         }
 
         $esSupervisor = $usuario->can('verEquipo', Caso::class);

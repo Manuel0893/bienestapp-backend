@@ -19,7 +19,7 @@ Este repositorio contiene el backend (API para la app móvil) y el panel web. La
 - **Backend:** Laravel 13, PHP 8.3 o superior (en producción 8.4).
 - **Panel web:** Inertia v3 + React 19 + TypeScript + Tailwind, empaquetado con Vite.
 - **Base de datos:** MySQL en producción; SQLite en desarrollo local.
-- **Autenticación:** Fortify (correo y contraseña, 2FA y passkeys) para el panel; código de un solo
+- **Autenticación:** Fortify (correo y contraseña; 2FA obligatorio para administradores y supervisores) para el panel; código de un solo
   uso por correo para la app móvil.
 - **Pruebas:** Pest. **Estilo:** Laravel Pint (PHP) y Vite+ (`vp check`) para el frontend.
 
@@ -41,16 +41,17 @@ contraseña indicada en `database/seeders/UserSeeder.php`.
 
 ### Comandos útiles
 
-| Qué | Comando |
-| --- | --- |
-| Pruebas | `php artisan test --compact` |
-| Formato PHP | `vendor/bin/pint --dirty` |
-| Formato y lint del frontend | `npm run check:fix` |
-| Tipos de TypeScript | `npm run types:check` |
-| Compilar el frontend | `npm run build` |
-| Crear un profesional | `php artisan panel:crear-profesional correo "Nombre" --registro-sis=XXXX [--supervisor]` |
-| Crear una organización | `php artisan organizacion:crear` |
-| Revisar la seguridad del entorno | `php artisan seguridad:verificar` |
+| Qué                              | Comando                                                                                  |
+| -------------------------------- | ---------------------------------------------------------------------------------------- |
+| Pruebas                          | `php artisan test --compact`                                                             |
+| Formato PHP                      | `vendor/bin/pint --dirty`                                                                |
+| Formato y lint del frontend      | `npm run check:fix`                                                                      |
+| Tipos de TypeScript              | `npm run types:check`                                                                    |
+| Compilar el frontend             | `npm run build`                                                                          |
+| Crear el primer administrador    | `php artisan panel:crear-administrador correo "Nombre"`                                  |
+| Crear un profesional             | `php artisan panel:crear-profesional correo "Nombre" --registro-sis=XXXX [--supervisor]` |
+| Crear una organización           | `php artisan organizacion:crear`                                                         |
+| Revisar la seguridad del entorno | `php artisan seguridad:verificar`                                                        |
 
 Si cambias el frontend y no lo ves reflejado, ejecuta `npm run dev` o `npm run build`: los
 archivos compilados viven en `public/build`.
@@ -150,18 +151,20 @@ del `.env`:
 
 - `APP_ENV=production` y `APP_DEBUG=false`.
 - `ACCESO_DEMO=false` (el acceso de demostración debe estar apagado).
-- `PANEL_REGISTRO_ABIERTO=false` (los profesionales se crean con `panel:crear-profesional`).
+- El administrador no ve casos salvo con un acceso excepcional de solo lectura, abierto con un motivo y por tiempo limitado.
+- El administrador gestiona las cuentas desde Panel > Usuarios (con auditoría en Panel > Auditoría).
+- Las cuentas se crean con `panel:crear-administrador` (la primera) y `panel:crear-profesional`; no hay registro público.
 
 ## Documentación
 
-| Documento | Contenido |
-| --- | --- |
-| [`docs/despliegue.md`](docs/despliegue.md) | Servidor, seguridad y verificación del entorno |
-| [`docs/panel-dashboard.md`](docs/panel-dashboard.md) | Funcionamiento del panel y reglas de triaje |
-| [`docs/api-movil.md`](docs/api-movil.md) | API que consume la app móvil |
-| [`docs/politica-privacidad.md`](docs/politica-privacidad.md) | Política de privacidad (versión preliminar) |
-| [`docs/arquitectura-comun.md`](docs/arquitectura-comun.md) | Arquitectura general |
-| [`docs/pruebas-qa.md`](docs/pruebas-qa.md) | Casos de prueba |
+| Documento                                                    | Contenido                                      |
+| ------------------------------------------------------------ | ---------------------------------------------- |
+| [`docs/despliegue.md`](docs/despliegue.md)                   | Servidor, seguridad y verificación del entorno |
+| [`docs/panel-dashboard.md`](docs/panel-dashboard.md)         | Funcionamiento del panel y reglas de triaje    |
+| [`docs/api-movil.md`](docs/api-movil.md)                     | API que consume la app móvil                   |
+| [`docs/politica-privacidad.md`](docs/politica-privacidad.md) | Política de privacidad (versión preliminar)    |
+| [`docs/arquitectura-comun.md`](docs/arquitectura-comun.md)   | Arquitectura general                           |
+| [`docs/pruebas-qa.md`](docs/pruebas-qa.md)                   | Casos de prueba                                |
 
 ## Licencia
 

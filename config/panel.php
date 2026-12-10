@@ -34,6 +34,15 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Acceso excepcional de un administrador a los casos
+    |--------------------------------------------------------------------------
+    | El administrador no ve casos por defecto. Puede abrir un acceso de solo lectura indicando un
+    | motivo; dura estos minutos y queda en la auditoría.
+    */
+    'acceso_excepcional_minutos' => (int) env('PANEL_ACCESO_EXCEPCIONAL_MINUTOS', 60),
+
+    /*
+    |--------------------------------------------------------------------------
     | Registro público de cuentas
     |--------------------------------------------------------------------------
     | Está cerrado por defecto: las cuentas de profesionales se crean con

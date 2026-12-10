@@ -100,8 +100,9 @@ class Caso extends Model
      */
     public function scopeVisiblesPara(Builder $query, User $user): Builder
     {
-        // Los supervisores ven todos los casos (para poder reasignarlos o reabrirlos).
-        if ($user->profesional?->es_supervisor === true) {
+        // Los supervisores ven todos los casos (para poder reasignarlos o reabrirlos); también un
+        // administrador con acceso excepcional vigente (solo lectura).
+        if ($user->profesional?->es_supervisor === true || $user->tieneAccesoExcepcional()) {
             return $query;
         }
 

@@ -1,5 +1,7 @@
 import { Deferred, Head, Link, usePoll } from '@inertiajs/react';
 import type { ReactNode } from 'react';
+import { AccesoExcepcionalCard } from '@/components/acceso-excepcional-card';
+import type { AccesoExcepcional } from '@/components/acceso-excepcional-card';
 import { AlertaRojaPrioritaria } from '@/components/alerta-roja-prioritaria';
 import { CasoNivelBadge } from '@/components/caso-nivel-badge';
 import { NumeroAnimado } from '@/components/numero-animado';
@@ -40,6 +42,10 @@ type Props = {
     mis_casos?: Caso[];
     requieren_accion?: CasoSinActividad[];
     es_supervisor: boolean;
+    /** Cuenta de administración: gestiona cuentas y catálogos, sin acceso a casos. */
+    es_administrador?: boolean;
+    /** Solo para administradores: estado del acceso excepcional a casos. */
+    acceso_excepcional?: AccesoExcepcional | null;
     /** Diferidas: solo existen para supervisores y llegan después de la página. */
     equipo?: FilaEquipo[];
     estadisticas?: EstadisticasPanel;
@@ -127,6 +133,8 @@ export default function Dashboard({
     mis_casos = [],
     requieren_accion = [],
     es_supervisor,
+    es_administrador = false,
+    acceso_excepcional = null,
     equipo,
     estadisticas,
 }: Props) {
@@ -155,15 +163,23 @@ export default function Dashboard({
 
             <div className="space-y-6 p-4">
                 {resumen === null ? (
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Bienvenido/a</CardTitle>
-                            <CardDescription>
-                                Tu cuenta no tiene ficha profesional, por lo que
-                                no atiendes casos.
-                            </CardDescription>
-                        </CardHeader>
-                    </Card>
+                    <>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Bienvenido/a</CardTitle>
+                                <CardDescription>
+                                    {es_administrador
+                                        ? 'Tu cuenta es de administración: gestiona cuentas y catálogos, y no tiene acceso a los casos ni a datos clínicos.'
+                                        : 'Tu cuenta no tiene ficha profesional, por lo que no atiendes casos.'}
+                                </CardDescription>
+                            </CardHeader>
+                        </Card>
+                        {es_administrador && acceso_excepcional && (
+                            <AccesoExcepcionalCard
+                                acceso={acceso_excepcional}
+                            />
+                        )}
+                    </>
                 ) : (
                     <>
                         <div className="grid gap-4 md:grid-cols-3">

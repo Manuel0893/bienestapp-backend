@@ -15,6 +15,7 @@ use App\Http\Resources\OrientacionIaResource;
 use App\Models\Caso;
 use App\Models\DestinoDerivacion;
 use App\Models\Profesional;
+use App\Services\AccesoExcepcionalService;
 use App\Services\ConsentimientoService;
 use App\Services\DerivacionService;
 use App\Services\ProfesionalService;
@@ -85,9 +86,15 @@ class CasoController extends Controller
         ConsentimientoService $consentimientos,
         ProfesionalService $profesionales,
         RegistroPanelService $registro,
+        AccesoExcepcionalService $accesos,
     ): Response {
         // Lanza 403 si CasoPolicy::view lo niega.
         Gate::authorize('view', $caso);
+
+        // Un administrador solo llega aquí con acceso excepcional: cada caso que abre queda registrado.
+        if ($request->user()->esAdministrador()) {
+            $accesos->registrarConsulta($request->user(), $caso);
+        }
 
         $caso->load([
             'appUser.comuna',

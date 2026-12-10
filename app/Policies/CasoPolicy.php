@@ -24,7 +24,7 @@ class CasoPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $this->esProfesional($user);
+        return $this->esProfesional($user) || $user->tieneAccesoExcepcional();
     }
 
     /**
@@ -33,6 +33,11 @@ class CasoPolicy
      */
     public function view(User $user, Caso $caso): bool
     {
+        // Un administrador con acceso excepcional vigente ve cualquier caso, solo en lectura.
+        if ($user->tieneAccesoExcepcional()) {
+            return true;
+        }
+
         return $this->esProfesional($user)
             && ($caso->asignado_a === null || $this->estaAsignadoA($user, $caso) || $this->esSupervisor($user));
     }
