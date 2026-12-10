@@ -49,14 +49,14 @@ export default function ManageTwoFactor(props: Props) {
             <Heading
                 variant="small"
                 title="Autenticación en dos pasos (2FA)"
-                description="Agrega una segunda verificación al ingresar para proteger los datos de salud"
+                description="Es estrictamente requerido el uso de 2FA por motivos de seguridad."
             />
             {twoFactorEnabled ? (
                 <div className="flex flex-col items-start justify-start space-y-4">
                     <p className="text-sm text-muted-foreground">
                         Al ingresar te pediremos un código aleatorio que
                         obtienes desde una aplicación autenticadora en tu
-                        teléfono.
+                        teléfono, como Google Authenticator, Microsoft Authenticator o Authy.
                     </p>
 
                     <div className="relative inline">
@@ -84,7 +84,7 @@ export default function ManageTwoFactor(props: Props) {
                     <p className="text-sm text-muted-foreground">
                         Al activar la autenticación en dos pasos, te pediremos
                         un código seguro al ingresar. Lo obtienes desde una
-                        aplicación autenticadora en tu teléfono.
+                        aplicación autenticadora como Google Authenticator, Microsoft Authenticator o Authy.
                     </p>
 
                     <div>

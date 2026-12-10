@@ -91,8 +91,7 @@ export default function Login({ status, canResetPassword }: Props) {
                         </div>
 
                         <p className="text-center text-sm text-muted-foreground">
-                            ¿Necesitas acceso? Pídelo a la persona
-                            administradora de tu equipo.
+                            ¿Necesitas acceso? Solicitalo al administrador o encargado del programa en tu organización.
                         </p>
                     </>
                 )}

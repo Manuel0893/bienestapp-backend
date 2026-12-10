@@ -75,7 +75,7 @@ export default function Welcome() {
                             Programa de seguimiento y prevención
                         </p>
                         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                            {name}: bienestar integral de la persona trabajadora
+                            Bienestar integral para los trabajadores
                         </h1>
                         <p className="mx-auto max-w-2xl text-muted-foreground">
                             {name} es un programa para el seguimiento y la
