@@ -15,7 +15,7 @@ class RequiereDosFactores
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $usuario = $request->user();
+        $usuario = $request->user('web');
 
         if ($usuario !== null && $usuario->requiereDosFactores() && $usuario->two_factor_confirmed_at === null) {
             Inertia::flash('toast', ['type' => 'error', 'message' => 'Tu rol exige verificación en dos pasos. Actívala para continuar.']);

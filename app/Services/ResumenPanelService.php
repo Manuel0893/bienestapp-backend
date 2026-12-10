@@ -123,7 +123,7 @@ class ResumenPanelService
             ->get()
             ->each(function (Caso $caso): void {
                 $fechas = array_filter([$caso->eventos_max_created_at, $caso->notas_max_created_at, $caso->created_at]);
-                $caso->setAttribute('ultima_actividad', Carbon::parse(max(array_map(fn ($f) => (string) Carbon::parse($f), $fechas))));
+                $caso->setAttribute('ultima_actividad', Carbon::parse(collect($fechas)->map(fn ($f): string => (string) Carbon::parse($f))->max()));
             })
             // "Días sin actividad" se mide en jornadas laborales de la persona, no en días de calendario.
             ->filter(function (Caso $caso) use ($dias): bool {

@@ -25,7 +25,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // Detrás de un proxy o balanceador (Nginx, Cloudflare...) hay que indicar en el .env cuáles son
         // de confianza (TRUSTED_PROXIES, separados por coma, o `*` si solo el proxy llega al servidor);
         // así Laravel sabe que la petición original fue por HTTPS y ve la IP real del visitante.
-        if ($proxies = env('TRUSTED_PROXIES')) {
+        $proxies = env('TRUSTED_PROXIES');
+        if (is_string($proxies) && $proxies !== '') {
             $middleware->trustProxies(at: $proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
         }
 

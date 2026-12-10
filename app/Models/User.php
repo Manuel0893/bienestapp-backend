@@ -43,6 +43,8 @@ class User extends Authenticatable implements MustVerifyEmail
      * Solo cuenta la ficha **validada** (`validado_at` con fecha): una cuenta cuyo título o registro
      * aún no fue comprobado se comporta como si no tuviera ficha y no ve casos, turnos ni métricas.
      * Todas las políticas leen `$user->profesional`, así que este filtro protege todo el panel.
+     *
+     * @return HasOne<Profesional, $this>
      */
     public function profesional(): HasOne
     {
@@ -70,6 +72,7 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     // Ficha profesional sin el filtro de validación (la usa la administración para listar cuentas).
+    /** @return HasOne<Profesional, $this> */
     public function fichaProfesional(): HasOne
     {
         return $this->hasOne(Profesional::class, 'user_id');
@@ -84,6 +87,7 @@ class User extends Authenticatable implements MustVerifyEmail
             && AccesoExcepcional::query()->vigentes()->where('user_id', $this->id)->exists();
     }
 
+    /** @return HasMany<Caso, $this> */
     public function casosAsignados(): HasMany
     {
         return $this->hasMany(Caso::class, 'asignado_a');

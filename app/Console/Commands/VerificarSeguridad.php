@@ -49,7 +49,7 @@ class VerificarSeguridad extends Command
         $revisar('Acceso demo apagado', ! config('seguimiento.acceso_demo.habilitado'), 'ACCESO_DEMO=false.');
         $revisar('Registro público cerrado', ! config('panel.registro_abierto'), 'PANEL_REGISTRO_ABIERTO=false.');
         $revisar('Base de datos de servidor', config('database.default') !== 'sqlite', 'DB_CONNECTION: '.config('database.default'));
-        $revisar('Registro sin detalle de depuración', config('logging.channels.'.config('logging.default').'.level', env('LOG_LEVEL')) !== 'debug', 'LOG_LEVEL=warning o superior.', false);
+        $revisar('Registro sin detalle de depuración', config('logging.channels.single.level') !== 'debug', 'LOG_LEVEL=warning o superior.', false);
 
         $demo = User::query()->where('email', 'like', '%@example.com')->count();
         $revisar('Sin cuentas de demostración', $demo === 0, "Cuentas @example.com encontradas: {$demo}. Elimínalas antes de abrir.");

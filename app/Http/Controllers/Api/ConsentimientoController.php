@@ -15,7 +15,7 @@ class ConsentimientoController extends Controller
 {
     public function index(Request $request, ConsentimientoService $consentimientos): JsonResponse
     {
-        $vigentes = $request->user()->consentimientos()->activos()->with('tipoConsentimiento')->get()
+        $vigentes = $request->user('app')->consentimientos()->activos()->with('tipoConsentimiento')->get()
             ->pluck('tipoConsentimiento.codigo');
 
         return response()->json(['data' => TipoConsentimiento::query()->disponibles()->orderBy('id')->get()->map(fn (TipoConsentimiento $tipo): array => [
@@ -30,7 +30,7 @@ class ConsentimientoController extends Controller
      */
     public function update(Request $request, string $codigo, ConsentimientoService $consentimientos): JsonResponse
     {
-        $consentimientos->otorgar($request->user(), $codigo);
+        $consentimientos->otorgar($request->user('app'), $codigo);
 
         return response()->json(['codigo' => $codigo, 'otorgado' => true]);
     }
@@ -42,7 +42,7 @@ class ConsentimientoController extends Controller
     {
         abort_unless(TipoConsentimiento::query()->where('codigo', $codigo)->exists(), 404);
 
-        $consentimientos->revocar($request->user(), $codigo);
+        $consentimientos->revocar($request->user('app'), $codigo);
 
         return response()->json(['codigo' => $codigo, 'otorgado' => false]);
     }

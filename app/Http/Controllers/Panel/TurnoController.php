@@ -24,7 +24,7 @@ class TurnoController extends Controller
 
     public function index(Request $request): Response
     {
-        $usuario = $request->user();
+        $usuario = $request->user('web');
 
         // Solo el personal con ficha profesional ve la guardia (como la bandeja de casos).
         Gate::authorize('viewAny', Turno::class);
@@ -43,12 +43,13 @@ class TurnoController extends Controller
                 'vigente' => $turno->inicio->lte(now()),
                 'editable' => $usuario->can('update', $turno),
                 'profesionales' => $turno->profesionales
+                    // `pivot` es la fila de la tabla intermedia (profesional_turno); trae la columna `rol`.
                     // `sortBy` ordena por rol: "respaldo" < "titular", por eso se invierte.
-                    ->sortByDesc(fn (Profesional $p): string => $p->pivot->rol)
+                    ->sortByDesc(fn (Profesional $p): string => $p->getRelation('pivot')->rol)
                     ->map(fn (Profesional $p): array => [
                         'id' => $p->id,
                         'nombre' => $p->user->name,
-                        'rol' => $p->pivot->rol,
+                        'rol' => $p->getRelation('pivot')->rol,
                         'soy_yo' => $p->user_id === $usuario->id,
                     ])
                     ->values()

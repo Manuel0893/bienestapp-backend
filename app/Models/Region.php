@@ -16,6 +16,7 @@ class Region extends Model
 
     protected $fillable = ['nombre'];
 
+    /** @return HasMany<Comuna, $this> */
     public function comunas(): HasMany
     {
         return $this->hasMany(Comuna::class, 'region_id');

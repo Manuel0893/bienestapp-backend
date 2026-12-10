@@ -18,9 +18,8 @@ class CatalogosSeeder extends Seeder
     {
         $regionId = $this->asegurar('regiones', ['nombre' => 'Arica y Parinacota']);
 
-        $comunaIds = [];
         foreach (['Arica', 'Camarones', 'Putre', 'General Lagos'] as $comuna) {
-            $comunaIds[] = $this->asegurar('comunas', ['region_id' => $regionId, 'nombre' => $comuna]);
+            $this->asegurar('comunas', ['region_id' => $regionId, 'nombre' => $comuna]);
         }
 
         // Cargos por tipo de organización (provisorios hasta que cada organización los valide).
@@ -51,28 +50,12 @@ class CatalogosSeeder extends Seeder
             $this->asegurar('motivos', ['nombre' => $motivo]);
         }
 
-        // [nombre, tipo, teléfono, ¿atiende en cada comuna?]
-        $destinos = [
-            ['Mutual de Seguridad CChC', 'mutual', null, false],
-            ['ACHS', 'mutual', null, false],
-            ['IST', 'mutual', null, false],
-        ];
-        // `[$nombre, ...] ` en el foreach "desestructura" cada fila, como `const [a, b] = fila` en TS.
-        foreach ($destinos as [$nombre, $tipo, $telefono, $porComuna]) {
-            $destinoId = $this->asegurar('destinos_derivacion', ['nombre' => $nombre], [
-                'tipo' => $tipo,
-                'telefono' => $telefono,
+        // Instituciones de prevención a las que se deriva: no tienen teléfono propio en el sistema.
+        foreach (['Mutual de Seguridad CChC', 'ACHS', 'IST'] as $institucion) {
+            $this->asegurar('destinos_derivacion', ['nombre' => $institucion], [
+                'tipo' => 'mutual',
+                'telefono' => null,
             ]);
-
-            // La red pública solo se sugiere en las comunas donde atiende (ver DerivacionService).
-            if ($porComuna) {
-                foreach ($comunaIds as $comunaId) {
-                    DB::table('comuna_destino_derivacion')->insertOrIgnore([
-                        'comuna_id' => $comunaId,
-                        'destino_derivacion_id' => $destinoId,
-                    ]);
-                }
-            }
         }
     }
 

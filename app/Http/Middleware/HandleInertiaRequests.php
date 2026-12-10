@@ -40,11 +40,11 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $request->user('web'),
                 // Para mostrar u ocultar el menú "Casos" según la política.
-                'puedeVerMetricas' => $request->user()?->can('verEquipo', Caso::class) ?? false,
-                'esAdministrador' => $request->user()?->esAdministrador() ?? false,
-                'puedeVerCasos' => $request->user()?->can('viewAny', Caso::class) ?? false,
+                'puedeVerMetricas' => $request->user('web')?->can('verEquipo', Caso::class) ?? false,
+                'esAdministrador' => $request->user('web')?->esAdministrador() ?? false,
+                'puedeVerCasos' => $request->user('web')?->can('viewAny', Caso::class) ?? false,
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];

@@ -21,14 +21,14 @@ class SecurityController extends Controller
         $props = [
             'canManageTwoFactor' => Features::canManageTwoFactorAuthentication(),
             // Para mostrar el aviso cuando el rol exige el segundo factor (ver RequiereDosFactores).
-            'dosFactoresObligatorio' => $request->user()->requiereDosFactores(),
+            'dosFactoresObligatorio' => $request->user('web')->requiereDosFactores(),
             'passwordRules' => Password::defaults()->toPasswordRulesString(),
         ];
 
         if (Features::canManageTwoFactorAuthentication()) {
             $request->ensureStateIsValid();
 
-            $props['twoFactorEnabled'] = $request->user()->hasEnabledTwoFactorAuthentication();
+            $props['twoFactorEnabled'] = $request->user('web')->hasEnabledTwoFactorAuthentication();
             $props['requiresConfirmation'] = Features::optionEnabled(Features::twoFactorAuthentication(), 'confirm');
         }
 
@@ -40,7 +40,7 @@ class SecurityController extends Controller
      */
     public function update(PasswordUpdateRequest $request): RedirectResponse
     {
-        $request->user()->update([
+        $request->user('web')->update([
             'password' => $request->password,
         ]);
 

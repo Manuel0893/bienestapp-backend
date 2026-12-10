@@ -4,6 +4,7 @@ namespace App\Http\Requests\Panel;
 
 use App\Enums\RolTurno;
 use App\Models\Turno;
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -20,8 +21,8 @@ class GuardarTurnoRequest extends FormRequest
         $turno = $this->route('turno');
 
         return $turno !== null
-            ? $this->user()->can('update', $turno)
-            : $this->user()->can('create', Turno::class);
+            ? $this->user('web')->can('update', $turno)
+            : $this->user('web')->can('create', Turno::class);
     }
 
     /**
@@ -42,11 +43,14 @@ class GuardarTurnoRequest extends FormRequest
     /**
      * Cada turno necesita al menos un titular.
      */
+    /**
+     * @return array<int, Closure(Validator): void>
+     */
     public function after(): array
     {
         return [
             function (Validator $validator): void {
-                $hayTitular = collect($this->input('profesionales', []))
+                $hayTitular = $this->collect('profesionales')
                     ->contains(fn ($p): bool => ($p['rol'] ?? null) === RolTurno::Titular->value);
 
                 if (! $hayTitular) {

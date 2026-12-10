@@ -22,11 +22,13 @@ class AuditoriaCuenta extends Model
         ];
     }
 
+    /** @return BelongsTo<User, $this> */
     public function actor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'actor_id');
     }
 
+    /** @return BelongsTo<User, $this> */
     public function objetivo(): BelongsTo
     {
         return $this->belongsTo(User::class, 'objetivo_id');

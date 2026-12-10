@@ -20,7 +20,7 @@ class OrientacionIaController extends Controller
         try {
             $orientaciones->revisar(
                 $orientacion,
-                $request->user(),
+                $request->user('web'),
                 EstadoRevisionOrientacion::from($request->validated('decision')),
             );
         } catch (DomainException $e) {

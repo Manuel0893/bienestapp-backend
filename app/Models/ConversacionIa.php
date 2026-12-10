@@ -26,11 +26,13 @@ class ConversacionIa extends Model
         return ['fecha' => 'date'];
     }
 
+    /** @return BelongsTo<AppUser, $this> */
     public function appUser(): BelongsTo
     {
         return $this->belongsTo(AppUser::class, 'app_user_id');
     }
 
+    /** @return HasMany<MensajeIa, $this> */
     public function mensajes(): HasMany
     {
         return $this->hasMany(MensajeIa::class, 'conversacion_id')->orderBy('id');

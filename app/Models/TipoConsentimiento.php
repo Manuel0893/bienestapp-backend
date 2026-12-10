@@ -13,6 +13,7 @@ class TipoConsentimiento extends Model
 
     protected $fillable = ['codigo', 'descripcion'];
 
+    /** @return HasMany<Consentimiento, $this> */
     public function consentimientos(): HasMany
     {
         return $this->hasMany(Consentimiento::class, 'tipo_consentimiento_id');

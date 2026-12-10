@@ -143,11 +143,11 @@ test('el panel sigue mostrando el caso, con el alias y la marca de cuenta elimin
     cuentaEliminarCon($sms, $appUser)->assertOk();
     $this->app['auth']->forgetGuards();
 
-    $this->actingAs($profesional)->get(route('panel.casos.show', $caso))
+    $this->actingAs($profesional, 'web')->get(route('panel.casos.show', $caso))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page->where('caso.alias', 'AliasFicticio')->where('caso.cuenta_eliminada', true));
 
-    $this->actingAs($profesional)->get(route('panel.casos.index'))
+    $this->actingAs($profesional, 'web')->get(route('panel.casos.index'))
         ->assertInertia(fn (Assert $page) => $page->where('casos.data.0.cuenta_eliminada', true));
 });
 

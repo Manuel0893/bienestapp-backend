@@ -14,6 +14,7 @@ use App\Models\Profesional;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
+use RuntimeException;
 
 /**
  * Métricas del piloto (ver docs/plan-evaluacion-piloto.md). Solo devuelve totales y proporciones:
@@ -108,10 +109,10 @@ class MetricasPilotoService
     /**
      * Una fila por semana con todas las series juntas, para la tabla de datos y el CSV.
      *
-     * @param  list<array{inicio: string, valor: float|null}>  $adherencia
-     * @param  list<array{inicio: string, amarillo: int, rojo: int, resueltos: int}>  $casos
-     * @param  list<array{inicio: string, valor: float|null}>  $carga
-     * @return list<array{semana: int, inicio: string, adherencia: float|null, amarillos: int, rojos: int, resueltos: int, carga: float|null}>
+     * @param  array<int, array{inicio: string, valor: float|null}>  $adherencia
+     * @param  array<int, array{inicio: string, amarillo: int, rojo: int, resueltos: int}>  $casos
+     * @param  array<int, array{inicio: string, valor: float|null}>  $carga
+     * @return array<int, array{semana: int, inicio: string, adherencia: float|null, amarillos: int, rojos: int, resueltos: int, carga: float|null}>
      */
     private function tablaSemanal(array $adherencia, array $casos, array $carga): array
     {
@@ -144,7 +145,7 @@ class MetricasPilotoService
      */
     public function aCsv(array $informe): string
     {
-        $salida = fopen('php://temp', 'r+');
+        $salida = fopen('php://temp', 'r+') ?: throw new RuntimeException('No se pudo abrir el buffer temporal del CSV.');
         $fila = fn (array $campos) => fputcsv($salida, $campos, ';', '"', '\\');
 
         $fila(['Bienestapp - Informe de datos del piloto']);
@@ -198,7 +199,7 @@ class MetricasPilotoService
      * U1: check-ins respondidos ÷ días laborales de la jornada de cada persona.
      * Un día omitido y respondido tarde cuenta como respondido (el omitido queda guardado aparte).
      *
-     * @return array{metrica: array<string, mixed>, semanas: list<array{inicio: string, valor: float|null}>}
+     * @return array{metrica: array<string, mixed>, semanas: array<int, array{inicio: string, valor: float|null}>}
      */
     private function adherencia(CarbonImmutable $desde, CarbonImmutable $tope): array
     {
@@ -248,7 +249,7 @@ class MetricasPilotoService
         foreach ($porSemana as $inicio => $datos) {
             $semanas[] = [
                 'inicio' => $inicio,
-                'valor' => $datos['laborales'] > 0 ? round(100 * $datos['respondidos'] / $datos['laborales'], 1) : null,
+                'valor' => round(100 * $datos['respondidos'] / $datos['laborales'], 1),
             ];
         }
 
@@ -263,7 +264,11 @@ class MetricasPilotoService
         return ['metrica' => $metrica, 'semanas' => $semanas];
     }
 
-    /** U2: personas con al menos un check-in en las semanas 7 y 8 ÷ inscritas. */
+    /**
+     * U2: personas con al menos un check-in en las semanas 7 y 8 ÷ inscritas.
+     *
+     * @return array<string, mixed>
+     */
     private function retencion(CarbonImmutable $desde, CarbonImmutable $hasta): array
     {
         $inicio = $desde->addWeeks(6);
@@ -290,7 +295,11 @@ class MetricasPilotoService
         );
     }
 
-    /** U3: inscritas ÷ funcionarios invitados. Las invitaciones se registran fuera del sistema. */
+    /**
+     * U3: inscritas ÷ funcionarios invitados. Las invitaciones se registran fuera del sistema.
+     *
+     * @return array<string, mixed>
+     */
     private function inscripcion(CarbonImmutable $hasta, ?int $invitados): array
     {
         $inscritas = AppUser::query()->where('created_at', '<=', $hasta)->count();
@@ -371,6 +380,8 @@ class MetricasPilotoService
     /**
      * R3: casos abiertos por profesional ÷ cupo, promedio semanal. Es una reconstrucción aproximada:
      * usa el profesional asignado hoy y el período abierto del caso (abierto_at a cerrado_at).
+     *
+     * @return array<string, mixed>
      */
     private function cargaDelEquipo(CarbonImmutable $desde, CarbonImmutable $tope): array
     {
@@ -389,7 +400,7 @@ class MetricasPilotoService
     }
 
     /**
-     * @return list<array{inicio: string, valor: float|null}>
+     * @return array<int, array{inicio: string, valor: float|null}>
      */
     private function cargaSemanal(CarbonImmutable $desde, CarbonImmutable $tope): array
     {
@@ -413,6 +424,8 @@ class MetricasPilotoService
     /**
      * E2: diferencia, en puntos porcentuales, del % de días "bien" 4 semanas después del caso menos 4 semanas antes.
      * Se ancla en la apertura del caso (decisión pendiente: apertura o cierre). Solo casos con ventana completa.
+     *
+     * @return array<string, mixed>
      */
     private function evolucion(CarbonImmutable $desde, CarbonImmutable $tope): array
     {
@@ -457,7 +470,11 @@ class MetricasPilotoService
         return $filas->isEmpty() ? null : 100 * $filas->where('estado', EstadoCheckIn::Bien)->count() / $filas->count();
     }
 
-    /** Coincidencia IA–profesional: orientaciones confirmadas ÷ revisadas. Informativa, sin meta. */
+    /**
+     * Coincidencia IA–profesional: orientaciones confirmadas ÷ revisadas. Informativa, sin meta.
+     *
+     * @return array<string, mixed>
+     */
     private function coincidenciaIa(CarbonImmutable $desde, CarbonImmutable $hasta): array
     {
         if (! config('asistente.habilitado')) {
@@ -480,7 +497,7 @@ class MetricasPilotoService
     /**
      * Casos que se abren por semana (por nivel) y casos que se cierran como resueltos.
      *
-     * @return list<array{inicio: string, amarillo: int, rojo: int, resueltos: int}>
+     * @return array<int, array{inicio: string, amarillo: int, rojo: int, resueltos: int}>
      */
     private function casosSemanales(CarbonImmutable $desde, CarbonImmutable $tope): array
     {
@@ -507,7 +524,7 @@ class MetricasPilotoService
     /**
      * Cuántos check-ins respondidos hubo por estado. Se oculta completo si hay menos de 5 personas.
      *
-     * @return array{suprimida: bool, personas: int, filas: list<array{estado: string, etiqueta: string, total: int}>}
+     * @return array{suprimida: bool, personas: int, filas: array<int, array{estado: string, etiqueta: string, total: int}>}
      */
     private function distribucionDeEstados(CarbonImmutable $desde, CarbonImmutable $hasta): array
     {
@@ -533,7 +550,7 @@ class MetricasPilotoService
     /**
      * Derivaciones por destino. Un destino con menos de 5 derivaciones se muestra como "< 5".
      *
-     * @return list<array{destino: string, total: int|null, suprimido: bool}>
+     * @return array<int, array{destino: string, total: int|null, suprimido: bool}>
      */
     private function derivaciones(CarbonImmutable $desde, CarbonImmutable $hasta): array
     {

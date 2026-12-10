@@ -9,6 +9,7 @@ use App\Models\AppUser;
 use App\Models\Caso;
 use App\Models\CheckIn;
 use App\Models\User;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -37,11 +38,11 @@ class RegistroPanelService
 
     /**
      * @return array{
-     *     personas: list<array<string, mixed>>,
-     *     recientes: list<array<string, mixed>>,
+     *     personas: array<int, array<string, mixed>>,
+     *     recientes: array<int, array<string, mixed>>,
      *     resumen: array{rojo: int, amarillo: int, verde: int, total: int, sin_respuesta_hoy: int},
-     *     motivos: list<array{valor: string, etiqueta: string, total: int}>,
-     *     dias: list<array{fecha: string, etiqueta: string}>,
+     *     motivos: array<int, array{valor: string, etiqueta: string, total: int}>,
+     *     dias: array<int, array{fecha: string, etiqueta: string}>,
      *     generado_at: string
      * }
      */
@@ -97,7 +98,7 @@ class RegistroPanelService
             'motivos' => $this->totalesPorMotivo($personas),
             'dias' => $dias->map(fn ($dia): array => [
                 'fecha' => $dia->toDateString(),
-                'etiqueta' => $dia->locale('es')->isoFormat('dd D'),
+                'etiqueta' => $this->formatoEnEspanol($dia, 'dd D'),
             ])->all(),
             'generado_at' => now()->toIso8601String(),
         ];
@@ -107,7 +108,7 @@ class RegistroPanelService
      * Registro de la semana de una persona, día por día, para el detalle de un caso.
      * La nota que escribió la persona solo se incluye si `$conNotas` es true (el profesional asignado).
      *
-     * @return array{dias: list<array<string, mixed>>, conteo: array{bien: int, mal: int, omitidos: int}, motivos: list<array{valor: string, etiqueta: string, total: int}>}
+     * @return array{dias: array<int, array<string, mixed>>, conteo: array{bien: int, mal: int, omitidos: int}, motivos: array<int, array{valor: string, etiqueta: string, total: int}>}
      */
     public function semanaDe(AppUser $appUser, bool $conNotas): array
     {
@@ -131,7 +132,7 @@ class RegistroPanelService
 
             return [
                 'fecha' => $dia->toDateString(),
-                'etiqueta' => $dia->locale('es')->isoFormat('dddd D'),
+                'etiqueta' => $this->formatoEnEspanol($dia, 'dddd D'),
                 'estado' => $registro?->estado->value,
                 'estado_etiqueta' => $registro?->estado->etiqueta(),
                 'motivo' => $registro?->motivo?->value,
@@ -170,7 +171,8 @@ class RegistroPanelService
     /**
      * @param  Collection<int, CheckIn>  $checkIns  De la semana, del más antiguo al más nuevo.
      * @param  Collection<int, Caso>  $casos  Casos abiertos de la persona.
-     * @param  Collection<int, Carbon>  $dias
+     * @param  Collection<int, covariant CarbonInterface>  $dias
+     * @param  array<int, string>  $diasEmergencia  Fechas (Y-m-d) en que hubo una emergencia.
      * @return array<string, mixed>
      */
     private function fila(AppUser $appUser, Collection $checkIns, Collection $casos, Collection $dias, User $profesional, array $diasEmergencia = []): array
@@ -187,7 +189,7 @@ class RegistroPanelService
 
             return [
                 'fecha' => $dia->toDateString(),
-                'dia' => $dia->locale('es')->isoFormat('dddd D'),
+                'dia' => $this->formatoEnEspanol($dia, 'dddd D'),
                 'hora' => $registro?->registrado_at->format('H:i'),
                 'estado' => $registro?->estado->value,
                 'etiqueta' => $registro?->estado->etiqueta(),
@@ -247,7 +249,7 @@ class RegistroPanelService
      * Cuántas veces aparece cada motivo en los registros dados (siempre devuelve los cuatro, con 0 si no aparece).
      *
      * @param  Collection<int, CheckIn>  $registros
-     * @return list<array{valor: string, etiqueta: string, total: int}>
+     * @return array<int, array{valor: string, etiqueta: string, total: int}>
      */
     private function contarMotivos(Collection $registros): array
     {
@@ -265,7 +267,7 @@ class RegistroPanelService
      * Suma los motivos de todas las personas de la lista (cada fila trae su propio conteo).
      *
      * @param  Collection<int, array<string, mixed>>  $personas
-     * @return list<array{valor: string, etiqueta: string, total: int}>
+     * @return array<int, array{valor: string, etiqueta: string, total: int}>
      */
     private function totalesPorMotivo(Collection $personas): array
     {
@@ -273,7 +275,7 @@ class RegistroPanelService
             fn (MotivoCheckIn $motivo): array => [
                 'valor' => $motivo->value,
                 'etiqueta' => $motivo->etiqueta(),
-                'total' => (int) $personas->sum(fn (array $p): int => collect($p['motivos'])->firstWhere('valor', $motivo->value)['total'] ?? 0),
+                'total' => (int) $personas->sum(fn (array $p): int => collect((array) $p['motivos'])->firstWhere('valor', $motivo->value)['total'] ?? 0),
             ],
             MotivoCheckIn::cases(),
         );
@@ -283,8 +285,8 @@ class RegistroPanelService
      * Días (Y-m-d) en que cada persona activó el botón de ayuda desde `$desde`, por id de persona.
      * Se lee del motivo «Solicitud directa del usuario» de sus casos, con su fecha de detección.
      *
-     * @param  list<int>  $appUserIds
-     * @return Collection<int, list<string>>
+     * @param  array<int, int>  $appUserIds
+     * @return Collection<int, array<int, string>>
      */
     private function diasConEmergencia(array $appUserIds, \DateTimeInterface $desde): Collection
     {
@@ -334,9 +336,9 @@ class RegistroPanelService
     /**
      * Últimos registros respondidos, de más nuevo a más antiguo.
      *
-     * @param  list<int>  $ids
+     * @param  array<int, int>  $ids
      * @param  Collection<int, AppUser>  $appUsers
-     * @return list<array<string, mixed>>
+     * @return array<int, array<string, mixed>>
      */
     private function recientes(array $ids, Collection $appUsers): array
     {
@@ -359,5 +361,13 @@ class RegistroPanelService
                 'registrado_at' => $c->registrado_at->toIso8601String(),
             ])
             ->all();
+    }
+
+    /**
+     * Formatea la fecha en español, sin depender del idioma global de la aplicación.
+     */
+    private function formatoEnEspanol(CarbonInterface $fecha, string $formato): string
+    {
+        return $fecha->locale('es')->isoFormat($formato);
     }
 }

@@ -14,12 +14,12 @@ class PerfilController extends Controller
 {
     public function show(Request $request): PerfilResource
     {
-        return new PerfilResource($request->user());
+        return new PerfilResource($request->user('app'));
     }
 
     public function update(ActualizarPerfilRequest $request): PerfilResource
     {
-        $usuario = $request->user();
+        $usuario = $request->user('app');
         $usuario->update($request->validated());
 
         return new PerfilResource($usuario);

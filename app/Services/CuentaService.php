@@ -24,7 +24,7 @@ class CuentaService
     /**
      * Crea una cuenta y envía el enlace para que la persona elija su contraseña.
      *
-     * @param  array{nombre: string, email: string, rol: string, titulo?: ?string, registro_sis?: ?string, limite_casos?: ?int, es_supervisor?: bool}  $datos
+     * @param  array<string, mixed>  $datos  Ya validados por CrearUsuarioRequest (nombre, email, rol y, si es profesional, titulo, registro_sis, limite_casos, es_supervisor).
      */
     public function crear(User $actor, array $datos): User
     {

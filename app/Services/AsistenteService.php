@@ -260,7 +260,10 @@ class AsistenteService
 
     private function conversacionDeHoy(AppUser $appUser): ConversacionIa
     {
-        return $appUser->conversacionesIa()->firstOrCreate(['fecha' => today()->toDateString()]);
+        // `whereDate` (y no `firstOrCreate(['fecha' => ...])`): con el cast `date`, SQLite guarda "2026-12-10 00:00:00"
+        // y una comparación exacta con "2026-12-10" no lo encuentra; MySQL sí, por eso el fallo solo se vería en SQLite.
+        return $appUser->conversacionesIa()->whereDate('fecha', today())->first()
+            ?? $appUser->conversacionesIa()->create(['fecha' => today()]);
     }
 
     private function mensajesDelDia(AppUser $appUser): int
@@ -313,6 +316,9 @@ class AsistenteService
         }
     }
 
+    /**
+     * @return array{usuario: MensajeIa, asistente: MensajeIa, riesgo: bool}
+     */
     private function responderRiesgo(AppUser $appUser, string $texto): array
     {
         try {
@@ -381,7 +387,7 @@ class AsistenteService
 
         $previos[] = ['rol' => RolMensajeIa::Usuario->value, 'texto' => (string) Anonimizador::limpiar($nuevo)];
 
-        return $previos;
+        return array_values($previos);
     }
 
     /**

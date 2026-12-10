@@ -40,7 +40,7 @@ class UsuarioController extends Controller
                 'registro_sis' => $u->fichaProfesional?->registro_sis,
                 'activa' => $u->estaActiva(),
                 'dos_factores' => $u->two_factor_confirmed_at !== null,
-                'soy_yo' => $u->is($request->user()),
+                'soy_yo' => $u->is($request->user('web')),
             ])
             ->all();
 
@@ -55,39 +55,39 @@ class UsuarioController extends Controller
 
     public function store(CrearUsuarioRequest $request): RedirectResponse
     {
-        $this->cuentas->crear($request->user(), $request->validated());
+        $this->cuentas->crear($request->user('web'), $request->validated());
 
         return back();
     }
 
     public function desactivar(AccionCuentaRequest $request, User $usuario): RedirectResponse
     {
-        return $this->ejecutar(fn () => $this->cuentas->desactivar($request->user(), $usuario, $request->validated('detalle')));
+        return $this->ejecutar(fn () => $this->cuentas->desactivar($request->user('web'), $usuario, $request->validated('detalle')));
     }
 
     public function reactivar(AccionCuentaRequest $request, User $usuario): RedirectResponse
     {
-        return $this->ejecutar(fn () => $this->cuentas->reactivar($request->user(), $usuario, $request->validated('detalle')));
+        return $this->ejecutar(fn () => $this->cuentas->reactivar($request->user('web'), $usuario, $request->validated('detalle')));
     }
 
     public function otorgarSupervisor(AccionCuentaRequest $request, User $usuario): RedirectResponse
     {
-        return $this->ejecutar(fn () => $this->cuentas->cambiarSupervisor($request->user(), $usuario, true));
+        return $this->ejecutar(fn () => $this->cuentas->cambiarSupervisor($request->user('web'), $usuario, true));
     }
 
     public function retirarSupervisor(AccionCuentaRequest $request, User $usuario): RedirectResponse
     {
-        return $this->ejecutar(fn () => $this->cuentas->cambiarSupervisor($request->user(), $usuario, false));
+        return $this->ejecutar(fn () => $this->cuentas->cambiarSupervisor($request->user('web'), $usuario, false));
     }
 
     public function restablecerDosFactores(AccionCuentaRequest $request, User $usuario): RedirectResponse
     {
-        return $this->ejecutar(fn () => $this->cuentas->restablecerDosFactores($request->user(), $usuario, $request->validated('detalle')));
+        return $this->ejecutar(fn () => $this->cuentas->restablecerDosFactores($request->user('web'), $usuario, $request->validated('detalle')));
     }
 
     public function reenviarInvitacion(AccionCuentaRequest $request, User $usuario): RedirectResponse
     {
-        return $this->ejecutar(fn () => $this->cuentas->reenviarInvitacion($request->user(), $usuario));
+        return $this->ejecutar(fn () => $this->cuentas->reenviarInvitacion($request->user('web'), $usuario));
     }
 
     /**

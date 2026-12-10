@@ -23,7 +23,7 @@ class CasoResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $usuario = $request->user();
+        $usuario = $request->user('web');
 
         return [
             'id' => $this->id,

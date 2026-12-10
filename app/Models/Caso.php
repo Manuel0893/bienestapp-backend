@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\EstadoCaso;
 use App\Enums\NivelCaso;
+use Carbon\Carbon;
 use Database\Factories\CasoFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,6 +13,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * Atributos calculados al vuelo (no son columnas): los agrega ResumenPanelService.
+ *
+ * @property-read string|null $eventos_max_created_at
+ * @property-read string|null $notas_max_created_at
+ * @property Carbon $ultima_actividad
+ */
 class Caso extends Model
 {
     /** @use HasFactory<CasoFactory> */
@@ -40,6 +48,7 @@ class Caso extends Model
         ];
     }
 
+    /** @return BelongsTo<AppUser, $this> */
     public function appUser(): BelongsTo
     {
         // `withTrashed` incluye a quien eliminó su cuenta: el caso es un registro clínico y sigue siendo visible.
@@ -47,16 +56,19 @@ class Caso extends Model
     }
 
     // El profesional asignado es un User del panel (casos.asignado_a -> users.id).
+    /** @return BelongsTo<User, $this> */
     public function profesional(): BelongsTo
     {
         return $this->belongsTo(User::class, 'asignado_a');
     }
 
+    /** @return HasMany<CasoEvento, $this> */
     public function eventos(): HasMany
     {
         return $this->hasMany(CasoEvento::class, 'caso_id');
     }
 
+    /** @return HasMany<NotaClinica, $this> */
     public function notas(): HasMany
     {
         return $this->hasMany(NotaClinica::class, 'caso_id');
@@ -65,25 +77,32 @@ class Caso extends Model
     /**
      * Llamadas registradas por los profesionales en un caso rojo.
      *
-     * @return HasMany<LlamadaCaso, $this>
+     * @return HasMany<OrientacionIa, $this>
      */
     public function orientaciones(): HasMany
     {
         return $this->hasMany(OrientacionIa::class, 'caso_id');
     }
 
+    /** @return HasMany<LlamadaCaso, $this> */
     public function llamadas(): HasMany
     {
         return $this->hasMany(LlamadaCaso::class, 'caso_id');
     }
 
+    /** @return BelongsToMany<Motivo, $this> */
     public function motivos(): BelongsToMany
     {
         return $this->belongsToMany(Motivo::class, 'caso_motivo', 'caso_id', 'motivo_id')
             ->withPivot('detectado_at');
     }
 
-    // Se usa sin el prefijo: Caso::abiertos()->get()
+    /**
+     * Se usa sin el prefijo: Caso::abiertos()->get()
+     *
+     * @param  Builder<Caso>  $query
+     * @return Builder<Caso>
+     */
     public function scopeAbiertos(Builder $query): Builder
     {
         return $query->where('estado', '!=', EstadoCaso::Cerrado);

@@ -48,16 +48,19 @@ class OrientacionIa extends Model
         ];
     }
 
+    /** @return BelongsTo<Caso, $this> */
     public function caso(): BelongsTo
     {
         return $this->belongsTo(Caso::class, 'caso_id');
     }
 
+    /** @return BelongsTo<CheckIn, $this> */
     public function checkIn(): BelongsTo
     {
         return $this->belongsTo(CheckIn::class, 'check_in_id');
     }
 
+    /** @return BelongsTo<User, $this> */
     public function revisadaPor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'revisada_por');

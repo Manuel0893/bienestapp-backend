@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
 
 /**
@@ -39,7 +40,7 @@ class PeriodoPiloto
      * Rango por defecto de las métricas. Con una fecha de inicio: desde ese día hasta el último día del período
      * (o hasta hoy, si el período aún no termina). Sin inicio: los últimos días configurados, hasta hoy.
      *
-     * @return array{desde: Carbon, hasta: Carbon, dias: int, configurado: bool}
+     * @return array{desde: CarbonInterface, hasta: CarbonInterface, dias: int, configurado: bool}
      */
     public static function actual(): array
     {

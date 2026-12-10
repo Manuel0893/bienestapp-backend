@@ -37,7 +37,7 @@ class CasoAccionController extends Controller
     {
         Gate::authorize('tomar', $caso);
 
-        return $this->ejecutar(fn () => $this->casos->tomar($caso, $request->user()));
+        return $this->ejecutar(fn () => $this->casos->tomar($caso, $request->user('web')));
     }
 
     /**
@@ -47,7 +47,7 @@ class CasoAccionController extends Controller
     {
         return $this->ejecutar(fn () => $this->casos->devolver(
             $caso,
-            $request->user(),
+            $request->user('web'),
             $request->validated('detalle'),
         ));
     }
@@ -59,7 +59,7 @@ class CasoAccionController extends Controller
     {
         return $this->ejecutar(fn () => $this->casos->reclasificar(
             $caso,
-            $request->user(),
+            $request->user('web'),
             NivelCaso::from($request->validated('nivel')),
             $request->validated('detalle'),
         ));
@@ -70,11 +70,11 @@ class CasoAccionController extends Controller
      */
     public function derivar(DerivarCasoRequest $request, Caso $caso): RedirectResponse
     {
-        $destino = DestinoDerivacion::query()->findOrFail($request->validated('destino_id'));
+        $destino = DestinoDerivacion::query()->findOrFail((int) $request->validated('destino_id'));
 
         return $this->ejecutar(fn () => $this->casos->derivar(
             $caso,
-            $request->user(),
+            $request->user('web'),
             $destino,
             $request->validated('detalle'),
         ));
@@ -87,7 +87,7 @@ class CasoAccionController extends Controller
     {
         return $this->ejecutar(fn () => $this->casos->iniciarSeguimiento(
             $caso,
-            $request->user(),
+            $request->user('web'),
             $request->validated('detalle'),
         ));
     }
@@ -97,7 +97,7 @@ class CasoAccionController extends Controller
      */
     public function habilitarAyuda(HabilitarAyudaCasoRequest $request, Caso $caso): RedirectResponse
     {
-        return $this->ejecutar(fn () => $this->casos->habilitarAyuda($caso, $request->user(), (int) $request->validated('horas')));
+        return $this->ejecutar(fn () => $this->casos->habilitarAyuda($caso, $request->user('web'), (int) $request->validated('horas')));
     }
 
     /**
@@ -107,7 +107,7 @@ class CasoAccionController extends Controller
     {
         return $this->ejecutar(fn () => $this->casos->cerrar(
             $caso,
-            $request->user(),
+            $request->user('web'),
             $request->validated('detalle'),
         ));
     }
@@ -117,7 +117,7 @@ class CasoAccionController extends Controller
      */
     public function reabrir(ReabrirCasoRequest $request, Caso $caso): RedirectResponse
     {
-        return $this->ejecutar(fn () => $this->casos->reabrir($caso, $request->user(), $request->validated('detalle')));
+        return $this->ejecutar(fn () => $this->casos->reabrir($caso, $request->user('web'), $request->validated('detalle')));
     }
 
     /**
@@ -125,9 +125,9 @@ class CasoAccionController extends Controller
      */
     public function reasignar(ReasignarCasoRequest $request, Caso $caso): RedirectResponse
     {
-        $nuevo = User::query()->findOrFail($request->validated('profesional_id'));
+        $nuevo = User::query()->findOrFail((int) $request->validated('profesional_id'));
 
-        return $this->ejecutar(fn () => $this->casos->reasignar($caso, $request->user(), $nuevo, $request->validated('detalle')));
+        return $this->ejecutar(fn () => $this->casos->reasignar($caso, $request->user('web'), $nuevo, $request->validated('detalle')));
     }
 
     /**

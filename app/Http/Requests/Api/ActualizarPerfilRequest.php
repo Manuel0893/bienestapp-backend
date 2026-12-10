@@ -53,8 +53,8 @@ class ActualizarPerfilRequest extends FormRequest
                     return;
                 }
 
-                $actual = JornadaLaboral::de($this->user());
-                $hora = $this->input('hora_checkin') ?? substr((string) $this->user()->hora_checkin, 0, 5);
+                $actual = JornadaLaboral::de($this->user('app'));
+                $hora = $this->input('hora_checkin') ?? substr((string) $this->user('app')->hora_checkin, 0, 5);
 
                 $errores = JornadaLaboral::errores(
                     $this->input('jornada_dias') ?? $actual->dias,

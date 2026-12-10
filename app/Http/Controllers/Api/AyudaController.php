@@ -20,7 +20,7 @@ class AyudaController extends Controller
 {
     public function __invoke(Request $request, TriajeService $triaje, DerivacionService $derivacion, AyudaService $disponibilidad): JsonResponse
     {
-        $usuario = $request->user();
+        $usuario = $request->user('app');
 
         // En esta etapa el seguimiento cubre solo la jornada laboral de la persona (config `seguimiento`): fuera de ella este canal no está
         // disponible y no se abre ningún caso. Se le dice con claridad y se le indica la línea de emergencia.

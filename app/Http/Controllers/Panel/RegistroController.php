@@ -22,10 +22,10 @@ class RegistroController extends Controller
         Gate::authorize('viewAny', Caso::class);
 
         // El registro por persona es del equipo profesional: el acceso excepcional de un administrador no lo incluye.
-        abort_unless($request->user()->profesional !== null, 403);
+        abort_unless($request->user('web')->profesional !== null, 403);
 
         return Inertia::render('panel/registro/index', [
-            ...$registro->listado($request->user()),
+            ...$registro->listado($request->user('web')),
             'estados' => array_map(
                 fn (EstadoCheckIn $estado): array => ['valor' => $estado->value, 'etiqueta' => $estado->etiqueta()],
                 EstadoCheckIn::cases(),

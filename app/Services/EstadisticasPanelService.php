@@ -23,7 +23,7 @@ class EstadisticasPanelService
      * Cada profesional con sus casos abiertos frente a su límite y su rol de guardia actual,
      * de la mayor carga a la menor.
      *
-     * @return list<array{nombre: string, abiertos: int, rojos: int, limite: int, en_guardia: string|null}>
+     * @return array<int, array{nombre: string, abiertos: int, rojos: int, limite: int, en_guardia: string|null}>
      */
     public function equipo(): array
     {
@@ -68,9 +68,9 @@ class EstadisticasPanelService
      *     abiertos: int,
      *     nuevos: int,
      *     cerrados: int,
-     *     semanas: list<array{inicio: string, amarillo: int, rojo: int}>,
+     *     semanas: array<int, array{inicio: string, amarillo: int, rojo: int}>,
      *     primer_contacto_minutos: array{rojo: int|null, amarillo: int|null},
-     *     derivaciones: list<array{destino: string, total: int}>
+     *     derivaciones: array<int, array{destino: string, total: int}>
      * }
      */
     public function estadisticas(): array
@@ -92,11 +92,11 @@ class EstadisticasPanelService
     /**
      * Casos creados en cada una de las últimas semanas (lunes a domingo), incluidas las vacías.
      *
-     * @return list<array{inicio: string, amarillo: int, rojo: int}>
+     * @return array<int, array{inicio: string, amarillo: int, rojo: int}>
      */
     private function casosPorSemana(): array
     {
-        $semanas = config('panel.estadisticas_semanas');
+        $semanas = (int) config('panel.estadisticas_semanas');
         $primera = now()->startOfWeek()->subWeeks($semanas - 1);
 
         $casos = Caso::query()->where('created_at', '>=', $primera)->get(['nivel', 'created_at']);
@@ -142,7 +142,7 @@ class EstadisticasPanelService
     /**
      * Derivaciones hechas en la ventana, agrupadas por destino, de más a menos.
      *
-     * @return list<array{destino: string, total: int}>
+     * @return array<int, array{destino: string, total: int}>
      */
     private function derivaciones(CarbonInterface $desde): array
     {

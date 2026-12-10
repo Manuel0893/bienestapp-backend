@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Contracts\ProveedorIa;
 use App\Models\Identidad;
+use App\Models\User;
 use App\Services\Ia\BedrockProveedorIa;
 use App\Services\Ia\LogProveedorIa;
 use Carbon\CarbonImmutable;
@@ -96,7 +97,7 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function configureCorreosEnEspanol(): void
     {
-        VerifyEmail::toMailUsing(fn (object $usuario, string $url): MailMessage => (new MailMessage)
+        VerifyEmail::toMailUsing(fn (User $usuario, string $url): MailMessage => (new MailMessage)
             ->subject('Verifica tu correo · '.config('app.name'))
             ->greeting('Hola, '.$usuario->name)
             ->line('Para activar tu acceso a '.config('app.name').', verifica tu correo electrónico.')
@@ -105,7 +106,7 @@ class AppServiceProvider extends ServiceProvider
             ->line('Si no esperabas este mensaje, puedes ignorarlo: no se hará ningún cambio.')
             ->salutation('Equipo '.config('app.name')));
 
-        ResetPassword::toMailUsing(fn (object $usuario, string $token): MailMessage => (new MailMessage)
+        ResetPassword::toMailUsing(fn (User $usuario, string $token): MailMessage => (new MailMessage)
             ->subject('Elige tu contraseña · '.config('app.name'))
             ->greeting('Hola, '.$usuario->name)
             ->line('Recibimos una solicitud para elegir o restablecer la contraseña de tu cuenta.')

@@ -20,7 +20,7 @@ class LlamadaCasoController extends Controller
         try {
             $casos->registrarLlamada(
                 $caso,
-                $request->user(),
+                $request->user('web'),
                 DestinatarioLlamada::from($request->validated('destinatario')),
                 $request->validated('detalle'),
             );

@@ -19,6 +19,7 @@ class Turno extends Model
         ];
     }
 
+    /** @return BelongsToMany<Profesional, $this> */
     public function profesionales(): BelongsToMany
     {
         return $this->belongsToMany(Profesional::class, 'profesional_turno', 'turno_id', 'profesional_id')

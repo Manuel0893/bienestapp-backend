@@ -39,7 +39,7 @@ class CasoController extends Controller
     public function index(IndexCasoRequest $request): Response
     {
         $filtros = $request->validated();
-        $usuario = $request->user();
+        $usuario = $request->user('web');
         $estado = $filtros['estado'] ?? null;
 
         $casos = Caso::query()
@@ -92,8 +92,8 @@ class CasoController extends Controller
         Gate::authorize('view', $caso);
 
         // Un administrador solo llega aquí con acceso excepcional: cada caso que abre queda registrado.
-        if ($request->user()->esAdministrador()) {
-            $accesos->registrarConsulta($request->user(), $caso);
+        if ($request->user('web')->esAdministrador()) {
+            $accesos->registrarConsulta($request->user('web'), $caso);
         }
 
         $caso->load([
@@ -109,7 +109,7 @@ class CasoController extends Controller
             'orientaciones' => fn ($orientaciones) => $orientaciones->latest('id')->limit(10)->with(['caso', 'checkIn', 'revisadaPor']),
         ]);
 
-        $esAsignado = $caso->asignado_a === $request->user()->id;
+        $esAsignado = $caso->asignado_a === $request->user('web')->id;
 
         return Inertia::render('panel/casos/show', [
             'caso' => (new CasoResource($caso))->resolve($request),
@@ -131,7 +131,7 @@ class CasoController extends Controller
                 ? OrientacionIaResource::collection($caso->orientaciones)->resolve($request)
                 : [],
             // A quién se puede llamar desde el panel (con el número, si es un servicio de emergencia).
-            'destinatarios_llamada' => $request->user()->can('registrarLlamada', $caso)
+            'destinatarios_llamada' => $request->user('web')->can('registrarLlamada', $caso)
                 ? array_map(fn (DestinatarioLlamada $d): array => [
                     'valor' => $d->value,
                     'etiqueta' => $d->etiqueta(),
@@ -140,14 +140,14 @@ class CasoController extends Controller
                 : [],
             // Protocolo de emergencia: nunca se envía la identidad aquí, solo si se puede consultar.
             'emergencia' => [
-                'disponible' => $request->user()->can('verIdentidadEmergencia', $caso),
-                'consentimiento' => $request->user()->can('verIdentidadEmergencia', $caso)
+                'disponible' => $request->user('web')->can('verIdentidadEmergencia', $caso),
+                'consentimiento' => $request->user('web')->can('verIdentidadEmergencia', $caso)
                     && $consentimientos->tiene($caso->appUser, ConsentimientoService::IDENTIDAD_EMERGENCIA),
             ],
             // Duraciones (en horas) que el profesional puede elegir al habilitar el botón de ayuda.
             'ayuda_horas' => config('seguimiento.ayuda_horas_habilitacion'),
             // Profesionales a los que un supervisor puede reasignar el caso, con su carga actual.
-            'candidatos' => $request->user()->can('reasignar', $caso)
+            'candidatos' => $request->user('web')->can('reasignar', $caso)
                 ? Profesional::query()->with('user')->get()
                     ->reject(fn (Profesional $p): bool => $p->user_id === $caso->asignado_a)
                     ->map(fn (Profesional $p): array => [
@@ -160,7 +160,7 @@ class CasoController extends Controller
                 : [],
             // Destinos a los que se puede derivar (nacionales y los de la comuna del usuario).
             // Solo se calculan si el profesional puede gestionar el caso.
-            'destinos' => $request->user()->can('update', $caso)
+            'destinos' => $request->user('web')->can('update', $caso)
                 ? $derivacion->destinosSugeridos($caso)
                     ->map(fn (DestinoDerivacion $destino): array => [
                         'id' => $destino->id,

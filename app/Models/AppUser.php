@@ -86,7 +86,7 @@ class AppUser extends Authenticatable
     protected function jornadaDias(): Attribute
     {
         return Attribute::make(
-            get: fn (?string $valor): ?array => $valor === null ? null : array_map('intval', array_filter(explode(',', $valor), 'strlen')),
+            get: fn (?string $valor): ?array => $valor === null ? null : array_map('intval', array_filter(explode(',', $valor), fn (string $dia): bool => $dia !== '')),
             set: fn (array|string $valor): string => is_array($valor) ? implode(',', array_unique($valor)) : $valor,
         );
     }
@@ -116,7 +116,7 @@ class AppUser extends Authenticatable
     /**
      * Rubro laboral del usuario (opcional).
      *
-     * @return BelongsTo<Rubro, $this>
+     * @return BelongsTo<Organizacion, $this>
      */
     public function organizacion(): BelongsTo
     {

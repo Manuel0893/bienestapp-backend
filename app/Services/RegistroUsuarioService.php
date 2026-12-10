@@ -53,7 +53,7 @@ class RegistroUsuarioService
      * crea perfil e identidad, otorga los consentimientos elegidos e inicia sesión.
      * Devuelve null si el código no sirve o el correo ya está registrado (mismo mensaje para ambos).
      *
-     * @param  array{correo: string, telefono: string, codigo: string, nombre_completo: string, rut: string, comuna_id: int, alias: string, rango_edad: string, rubro_id?: int|null, codigo_organizacion?: string|null, cargo_id?: int|null, hora_checkin?: string|null, jornada_dias?: list<int>, jornada_inicio?: string|null, jornada_fin?: string|null, consentimientos?: list<string>, politica_version: string, dispositivo_id: string, dispositivo_nombre: string}  $datos
+     * @param  array<string, mixed>  $datos  Ya validados por RegistrarAppRequest (correo, telefono, codigo, nombre_completo, rut, comuna_id, alias, etc.).
      * @return array{token: string, dispositivo_nuevo: bool}|null
      */
     public function registrarDesdeApp(array $datos): ?array

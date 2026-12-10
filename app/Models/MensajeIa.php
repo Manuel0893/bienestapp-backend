@@ -40,6 +40,7 @@ class MensajeIa extends Model
         ];
     }
 
+    /** @return BelongsTo<ConversacionIa, $this> */
     public function conversacion(): BelongsTo
     {
         return $this->belongsTo(ConversacionIa::class, 'conversacion_id');

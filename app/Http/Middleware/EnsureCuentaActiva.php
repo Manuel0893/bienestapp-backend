@@ -14,7 +14,7 @@ class EnsureCuentaActiva
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $usuario = $request->user();
+        $usuario = $request->user('web');
 
         if ($usuario !== null && ! $usuario->estaActiva()) {
             Auth::guard('web')->logout();

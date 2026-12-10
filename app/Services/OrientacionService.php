@@ -118,7 +118,7 @@ class OrientacionService
      * Crea la orientación aplicando el piso: sin caso abierto y con señal, abre uno amarillo;
      * con caso abierto, solo lo anota. Nunca baja ni cierra.
      *
-     * @param  array{nivel: NivelOrientacion, resumen: string, senales: list<string>}  $resultado
+     * @param  array{nivel: NivelOrientacion, resumen: string, senales: array<int, string>}  $resultado
      */
     private function guardar(CheckIn $checkIn, string $modelo, array $resultado): ?OrientacionIa
     {
@@ -188,7 +188,7 @@ class OrientacionService
     /**
      * Valida la respuesta del modelo (JSON con nivel, resumen y señales). Devuelve null si no sirve.
      *
-     * @return array{nivel: NivelOrientacion, resumen: string, senales: list<string>}|null
+     * @return array{nivel: NivelOrientacion, resumen: string, senales: array<int, string>}|null
      */
     private function interpretar(string $respuesta): ?array
     {

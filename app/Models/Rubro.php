@@ -11,6 +11,7 @@ class Rubro extends Model
 
     protected $fillable = ['nombre'];
 
+    /** @return HasMany<AppUser, $this> */
     public function appUsers(): HasMany
     {
         return $this->hasMany(AppUser::class, 'rubro_id');

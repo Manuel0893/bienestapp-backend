@@ -13,7 +13,7 @@ class SoloAdministradores
 {
     public function handle(Request $request, Closure $next): Response
     {
-        abort_unless($request->user()?->esAdministrador(), 403);
+        abort_unless($request->user('web')?->esAdministrador(), 403);
 
         return $next($request);
     }

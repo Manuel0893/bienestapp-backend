@@ -33,8 +33,8 @@ class AsistenteController extends Controller
      */
     public function iniciar(Request $request, AsistenteService $asistente): JsonResponse
     {
-        if ($asistente->noDisponible($request->user()) === null) {
-            $asistente->iniciar($request->user());
+        if ($asistente->noDisponible($request->user('app')) === null) {
+            $asistente->iniciar($request->user('app'));
         }
 
         return $this->estado($request, $asistente);
@@ -42,7 +42,7 @@ class AsistenteController extends Controller
 
     private function estado(Request $request, AsistenteService $asistente): JsonResponse
     {
-        $usuario = $request->user();
+        $usuario = $request->user('app');
         $bloqueo = $asistente->noDisponible($usuario);
 
         return response()->json([
@@ -63,7 +63,7 @@ class AsistenteController extends Controller
      */
     public function enviar(EnviarMensajeAsistenteRequest $request, AsistenteService $asistente, DerivacionService $derivacion): JsonResponse
     {
-        $usuario = $request->user();
+        $usuario = $request->user('app');
         $bloqueo = $asistente->noDisponible($usuario);
 
         if ($bloqueo !== null) {
@@ -105,7 +105,7 @@ class AsistenteController extends Controller
         $modalidad = $request->enum('modalidad', ModalidadAtencion::class);
 
         try {
-            $asistente->solicitarProfesional($request->user(), $modalidad);
+            $asistente->solicitarProfesional($request->user('app'), $modalidad);
         } catch (DomainException $error) {
             return response()->json(['mensaje' => $error->getMessage()], 403);
         }

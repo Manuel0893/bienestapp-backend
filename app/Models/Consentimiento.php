@@ -25,17 +25,24 @@ class Consentimiento extends Model
         ];
     }
 
+    /** @return BelongsTo<AppUser, $this> */
     public function appUser(): BelongsTo
     {
         return $this->belongsTo(AppUser::class, 'app_user_id');
     }
 
+    /** @return BelongsTo<TipoConsentimiento, $this> */
     public function tipoConsentimiento(): BelongsTo
     {
         return $this->belongsTo(TipoConsentimiento::class, 'tipo_consentimiento_id');
     }
 
-    // Consentimientos vigentes: los que no han sido revocados.
+    /**
+     * Consentimientos vigentes: los que no han sido revocados.
+     *
+     * @param  Builder<Consentimiento>  $query
+     * @return Builder<Consentimiento>
+     */
     public function scopeActivos(Builder $query): Builder
     {
         return $query->whereNull('revocado_at');

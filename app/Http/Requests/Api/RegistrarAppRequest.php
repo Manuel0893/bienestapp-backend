@@ -85,7 +85,7 @@ class RegistrarAppRequest extends FormRequest
         }
 
         if (filled($cargoId)) {
-            $cargo = Cargo::query()->find($cargoId);
+            $cargo = Cargo::query()->find((int) $cargoId);
 
             if ($organizacion === null || $cargo === null || $cargo->tipo_organizacion !== $organizacion->tipo) {
                 $validator->errors()->add('cargo_id', 'Elige un cargo de la lista de tu organización.');

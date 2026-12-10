@@ -20,6 +20,7 @@ class DestinoDerivacion extends Model
         ];
     }
 
+    /** @return BelongsToMany<Comuna, $this> */
     public function comunas(): BelongsToMany
     {
         return $this->belongsToMany(
@@ -31,6 +32,7 @@ class DestinoDerivacion extends Model
     }
 
     // La FK en caso_eventos se llama `destino_id`, no la que Laravel deduciría.
+    /** @return HasMany<CasoEvento, $this> */
     public function eventos(): HasMany
     {
         return $this->hasMany(CasoEvento::class, 'destino_id');

@@ -19,7 +19,7 @@ class AccesoExcepcionalController extends Controller
     public function store(AbrirAccesoExcepcionalRequest $request): RedirectResponse
     {
         try {
-            $this->accesos->abrir($request->user(), $request->validated('motivo'));
+            $this->accesos->abrir($request->user('web'), $request->validated('motivo'));
         } catch (DomainException $e) {
             return back()->withErrors(['motivo' => $e->getMessage()]);
         }
@@ -29,9 +29,9 @@ class AccesoExcepcionalController extends Controller
 
     public function destroy(Request $request): RedirectResponse
     {
-        abort_unless($request->user()->esAdministrador(), 403);
+        abort_unless($request->user('web')->esAdministrador(), 403);
 
-        $this->accesos->cerrar($request->user());
+        $this->accesos->cerrar($request->user('web'));
 
         return redirect()->route('dashboard');
     }

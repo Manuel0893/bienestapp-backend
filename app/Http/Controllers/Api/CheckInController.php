@@ -26,7 +26,7 @@ class CheckInController extends Controller
     {
         try {
             $checkIn = $checkIns->registrar(
-                $request->user(),
+                $request->user('app'),
                 $request->enum('estado', EstadoCheckIn::class),
                 $request->validated('nota'),
                 $request->enum('motivo', MotivoCheckIn::class),
@@ -38,7 +38,7 @@ class CheckInController extends Controller
 
         // `additional` agrega claves al mismo nivel que `data`. El reconocimiento es null casi siempre.
         return (new CheckInResource($checkIn))
-            ->additional(['reconocimiento' => $reconocimiento->deHoy($request->user())])
+            ->additional(['reconocimiento' => $reconocimiento->deHoy($request->user('app'))])
             ->response()
             ->setStatusCode(201);
     }
@@ -48,7 +48,7 @@ class CheckInController extends Controller
      */
     public function hoy(Request $request, ReconocimientoService $reconocimiento): JsonResponse
     {
-        $checkIn = $request->user()->checkIns()
+        $checkIn = $request->user('app')->checkIns()
             ->whereDate('registrado_at', today())
             ->where('estado', '!=', EstadoCheckIn::Omitido)
             ->latest('registrado_at')
@@ -57,7 +57,7 @@ class CheckInController extends Controller
         return response()->json([
             'data' => $checkIn === null ? null : (new CheckInResource($checkIn))->resolve($request),
             // Si hoy cumplió un período de días seguidos bien, la app lo celebra; si no, es null.
-            'reconocimiento' => $checkIn === null ? null : $reconocimiento->deHoy($request->user()),
+            'reconocimiento' => $checkIn === null ? null : $reconocimiento->deHoy($request->user('app')),
         ]);
     }
 
@@ -67,7 +67,7 @@ class CheckInController extends Controller
     public function index(Request $request): AnonymousResourceCollection
     {
         return CheckInResource::collection(
-            $request->user()->checkIns()->ultimosDias(30)->latest('registrado_at')->get(),
+            $request->user('app')->checkIns()->ultimosDias(30)->latest('registrado_at')->get(),
         );
     }
 }

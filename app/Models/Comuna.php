@@ -18,17 +18,20 @@ class Comuna extends Model
 
     protected $fillable = ['region_id', 'nombre'];
 
+    /** @return BelongsTo<Region, $this> */
     public function region(): BelongsTo
     {
         return $this->belongsTo(Region::class, 'region_id');
     }
 
+    /** @return HasMany<AppUser, $this> */
     public function appUsers(): HasMany
     {
         return $this->hasMany(AppUser::class, 'comuna_id');
     }
 
     // Destinos de derivación que atienden en esta comuna (tabla intermedia N a N).
+    /** @return BelongsToMany<DestinoDerivacion, $this> */
     public function destinosDerivacion(): BelongsToMany
     {
         return $this->belongsToMany(

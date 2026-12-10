@@ -233,12 +233,11 @@ class CasoService
                 'detalle' => $detalle,
             ]);
 
-            $telefono = $destinatario->telefono();
             $this->registrarEvento(
                 $caso,
                 TipoEventoCaso::LlamadaRegistrada,
                 $profesional,
-                'Llamó a: '.$destinatario->etiqueta().($telefono ? " ({$telefono})" : ''),
+                'Llamó a: '.$destinatario->etiqueta(),
             );
 
             return $llamada;
@@ -331,7 +330,7 @@ class CasoService
                 throw new DomainException('El caso ya está asignado a ese profesional.');
             }
 
-            $anterior = $caso->profesional?->name ?? 'la bandeja';
+            $anterior = $caso->asignado_a === null ? 'la bandeja' : $caso->profesional->name;
 
             $caso->update([
                 'asignado_a' => $nuevoProfesional->id,

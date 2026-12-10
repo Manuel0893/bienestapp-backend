@@ -30,7 +30,7 @@ enum DestinatarioLlamada: string
      * Número fijo para marcar. Ya no hay números predefinidos: siempre null.
      * Se mantiene para no cambiar el formato que consume el panel.
      */
-    public function telefono(): ?string
+    public function telefono(): null
     {
         return null;
     }

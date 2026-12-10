@@ -18,7 +18,7 @@ class CuentaController extends Controller
      */
     public function solicitarCodigo(Request $request, EliminacionCuentaService $cuentas): JsonResponse
     {
-        $cuentas->solicitarCodigo($request->user());
+        $cuentas->solicitarCodigo($request->user('app'));
 
         return response()->json(['mensaje' => 'Te enviamos un código por correo para confirmar.'], 202);
     }
@@ -28,7 +28,7 @@ class CuentaController extends Controller
      */
     public function destroy(EliminarCuentaRequest $request, EliminacionCuentaService $cuentas): JsonResponse
     {
-        if (! $cuentas->eliminar($request->user(), $request->validated('codigo'))) {
+        if (! $cuentas->eliminar($request->user('app'), $request->validated('codigo'))) {
             return response()->json(['mensaje' => 'Código inválido o vencido.'], 422);
         }
 

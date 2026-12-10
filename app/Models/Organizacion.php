@@ -55,6 +55,7 @@ class Organizacion extends Model
             ->first();
     }
 
+    /** @return HasMany<AppUser, $this> */
     public function appUsers(): HasMany
     {
         return $this->hasMany(AppUser::class, 'organizacion_id');

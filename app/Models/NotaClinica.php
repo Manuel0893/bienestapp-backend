@@ -24,11 +24,13 @@ class NotaClinica extends Model
         ];
     }
 
+    /** @return BelongsTo<Caso, $this> */
     public function caso(): BelongsTo
     {
         return $this->belongsTo(Caso::class, 'caso_id');
     }
 
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');

@@ -26,7 +26,7 @@ class CasoEventoResource extends JsonResource
             'tipo_etiqueta' => $this->tipo->etiqueta(),
             'detalle' => $this->detalle,
             // `user_id` nulo significa que el evento lo generó el sistema (triaje automático).
-            'autor' => $this->user?->name ?? 'Sistema',
+            'autor' => $this->user_id === null ? 'Sistema' : $this->user->name,
             'destino' => $this->destino?->nombre,
             'creado_at' => $this->created_at->toIso8601String(),
         ];

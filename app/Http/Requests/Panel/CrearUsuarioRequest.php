@@ -13,7 +13,7 @@ class CrearUsuarioRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->esAdministrador() === true;
+        return $this->user('web')?->esAdministrador() === true;
     }
 
     /**

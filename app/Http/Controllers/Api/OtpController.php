@@ -52,7 +52,7 @@ class OtpController extends Controller
      */
     public function salir(Request $request): JsonResponse
     {
-        $request->user()->currentAccessToken()->delete();
+        $request->user('app')->currentAccessToken()->delete();
 
         return response()->json(['mensaje' => 'Sesión cerrada.']);
     }

@@ -11,3 +11,13 @@ parameters:
         - routes/
 
     level: 7
+
+    ignoreErrors:
+        # `bootstrap/app.php` corre antes de cargar la configuración, así que ahí solo se puede usar `env()`.
+        -
+            identifier: larastan.noEnvCallsOutsideOfConfig
+            path: bootstrap/app.php
+
+    # Los modelos declaran los casts en `protected function casts(): array` (no en la propiedad $casts).
+    # Sin esta opción, Larastan no lee ese método y trata enums y fechas como `string`.
+    parseModelCastsMethod: true

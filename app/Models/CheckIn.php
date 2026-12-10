@@ -37,6 +37,7 @@ class CheckIn extends Model
     // ----relaciones
 
     // "un check-in pertenece a un usuario de la app"
+    /** @return BelongsTo<AppUser, $this> */
     public function appUser(): BelongsTo
     {
         return $this->belongsTo(AppUser::class, 'app_user_id');
@@ -46,13 +47,23 @@ class CheckIn extends Model
     // Un método que empieza con "scope" se usa sin ese prefijo:
     // scopeUltimosDias() se llama como CheckIn::ultimosDias(7).
 
-    // Check-ins de los últimos N días (para el gráfico de ánimo, RF1.5)
+    /**
+     * Check-ins de los últimos N días (para el gráfico de ánimo, RF1.5).
+     *
+     * @param  Builder<CheckIn>  $query
+     * @return Builder<CheckIn>
+     */
     public function scopeUltimosDias(Builder $query, int $dias): Builder
     {
         return $query->where('registrado_at', '>=', now()->subDays($dias));
     }
 
-    // Solo respuestas reales, no omitidas (para detectar tendencias, RF 1.6)
+    /**
+     * Solo respuestas reales, no omitidas (para detectar tendencias, RF 1.6).
+     *
+     * @param  Builder<CheckIn>  $query
+     * @return Builder<CheckIn>
+     */
     public function scopeRespondidos(Builder $query): Builder
     {
         return $query->where('estado', '!=', EstadoCheckIn::Omitido);

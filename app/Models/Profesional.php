@@ -32,12 +32,14 @@ class Profesional extends Model
         ];
     }
 
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
     // `rol` (titular o respaldo) viene de la tabla intermedia; se lee como $turno->pivot->rol.
+    /** @return BelongsToMany<Turno, $this> */
     public function turnos(): BelongsToMany
     {
         return $this->belongsToMany(Turno::class, 'profesional_turno', 'profesional_id', 'turno_id')

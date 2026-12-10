@@ -19,7 +19,7 @@ class DashboardController extends Controller
 {
     public function __invoke(Request $request, ResumenPanelService $resumen, EstadisticasPanelService $estadisticas, AccesoExcepcionalService $accesos): Response
     {
-        $usuario = $request->user();
+        $usuario = $request->user('web');
         $profesional = $usuario->profesional;
 
         if ($profesional === null) {

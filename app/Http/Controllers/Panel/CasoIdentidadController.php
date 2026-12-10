@@ -28,7 +28,7 @@ class CasoIdentidadController extends Controller
         try {
             $identidad = $this->usuarios->consultarIdentidadEnEmergencia(
                 $caso,
-                $request->user(),
+                $request->user('web'),
                 $request->validated('motivo'),
             );
         } catch (DomainException $e) {

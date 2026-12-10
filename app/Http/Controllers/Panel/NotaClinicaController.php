@@ -22,7 +22,7 @@ class NotaClinicaController extends Controller
     public function store(StoreNotaClinicaRequest $request, Caso $caso): RedirectResponse
     {
         try {
-            $this->casos->agregarNota($caso, $request->user(), $request->validated('contenido'));
+            $this->casos->agregarNota($caso, $request->user('web'), $request->validated('contenido'));
         } catch (DomainException $e) {
             return back()->withErrors(['accion' => $e->getMessage()]);
         }
