@@ -19,7 +19,7 @@ export const POLITICA_SECCIONES: {
         bloques: [
             {
                 tipo: 'p',
-                texto: 'Bienestapp es una aplicación de seguimiento de bienestar para personas trabajadoras, operada por Raen Tech (el «Responsable»). Esta política explica qué datos tratamos, para qué, cómo los protegemos y qué derechos tienes. Es una versión preliminar, propia de la etapa de pruebas, y se enmarca en las buenas prácticas legales que Raen Tech establece para el tratamiento de datos personales.',
+                texto: 'Bienestapp es una aplicación de seguimiento de bienestar para personas trabajadoras, operada por Raen Tech. Esta política explica qué datos tratamos, para qué, cómo los protegemos y qué derechos tienes. Es una versión preliminar, propia de la etapa de pruebas, y se enmarca en las buenas prácticas legales que Raen Tech establece para el tratamiento de datos personales.',
             },
             {
                 tipo: 'p',
@@ -58,8 +58,8 @@ export const POLITICA_SECCIONES: {
                 tipo: 'lista',
                 items: [
                     'Hacer un seguimiento de tu bienestar dentro de tu jornada laboral.',
-                    'Detectar cuándo podrías necesitar apoyo para que un profesional de salud mental se haga cargo.',
-                    'Atender el botón de ayuda y avisar a tu institución de prevención (ACHS, Mutual de Seguridad CChC o IST), que es quien decide y gestiona la atención.',
+                    'Detectar cuándo podrías necesitar apoyo para que un profesional especializado atienda tu caso.',
+                    'Atender el botón de ayuda el cual acciona el protocolo correspondiente segun cada organizacion y se deriva con la institución de prevencion (ACHS, Mutual de Seguridad CChC o IST) que gestiona la atención.',
                     'Solo con tu permiso: usar tu identidad real para ubicarte en una emergencia.',
                     'Cuidar la seguridad de tu cuenta y cumplir obligaciones legales.',
                 ],
@@ -77,7 +77,7 @@ export const POLITICA_SECCIONES: {
                 tipo: 'lista',
                 items: [
                     'Tu **consentimiento**, que es libre, informado y específico. Para datos de salud es expreso. Puedes retirarlo cuando quieras desde tu Perfil, sin que afecte lo ya realizado.',
-                    'La **protección de tu vida o tu salud** en una emergencia, cuando no puedas decidir por ti.',
+                    'La **protección de tu integridad** ante una emergencia.',
                     'El **cumplimiento de obligaciones legales**, incluida la reserva de la información clínica.',
                 ],
             },
@@ -103,7 +103,7 @@ export const POLITICA_SECCIONES: {
                 tipo: 'lista',
                 items: [
                     'Tu identidad real (correo, nombre, RUT y teléfono) se guarda **separada** de tu perfil. El equipo te ve por tu alias.',
-                    '**Profesionales de salud mental:** el profesional asignado a tu caso. Las notas clínicas solo las ve él.',
+                    '**Personal designado:** el profesional especializado asignado a tu caso. Las notas clínicas solo las ve él.',
                     '**Supervisores:** ven los casos y la carga del equipo para organizar la atención, pero no las notas clínicas de otros profesionales.',
                     'Tu identidad real solo puede consultarse en un caso de riesgo medio o alto, si diste tu permiso, y la consulta queda registrada con el motivo y el nombre del profesional.',
                     '**Tu empleador no tiene acceso** a tus respuestas ni a tus casos.',
@@ -162,7 +162,7 @@ export const POLITICA_SECCIONES: {
                 items: [
                     'Mientras tengas tu cuenta.',
                     'Si eliminas tu cuenta, tu perfil deja de ser visible de inmediato. Tu identidad y tus dispositivos se eliminan definitivamente cuando un administrador lo ordena.',
-                    'El registro clínico (casos y notas) se conserva por **[plazo por definir]**, por su carácter de respaldo y reserva. Después se elimina o se anonimiza.',
+                    'El registro clínico (casos y notas) se archiva por un periodo determinado por su carácter de respaldo y reserva. Después se elimina o se anonimiza.',
                     'Los códigos de acceso vencidos se borran periódicamente.',
                 ],
             },
@@ -208,7 +208,7 @@ export const POLITICA_SECCIONES: {
         bloques: [
             {
                 tipo: 'p',
-                texto: 'Responsable: Raen Tech. Para consultas, solicitudes de privacidad o contacto con la empresa, escribe a **informaciones@raentech.cl**. Domicilio: **[por definir]**.',
+                texto: 'Responsable: Raen Tech. Para consultas, solicitudes de privacidad o contacto con la empresa, escribe a **informaciones@raentech.cl**.',
             },
         ],
     },

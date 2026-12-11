@@ -56,7 +56,8 @@ export default function ManageTwoFactor(props: Props) {
                     <p className="text-sm text-muted-foreground">
                         Al ingresar te pediremos un código aleatorio que
                         obtienes desde una aplicación autenticadora en tu
-                        teléfono, como Google Authenticator, Microsoft Authenticator o Authy.
+                        teléfono, como Google Authenticator, Microsoft
+                        Authenticator o Authy.
                     </p>
 
                     <div className="relative inline">
@@ -84,7 +85,8 @@ export default function ManageTwoFactor(props: Props) {
                     <p className="text-sm text-muted-foreground">
                         Al activar la autenticación en dos pasos, te pediremos
                         un código seguro al ingresar. Lo obtienes desde una
-                        aplicación autenticadora como Google Authenticator, Microsoft Authenticator o Authy.
+                        aplicación autenticadora como Google Authenticator,
+                        Microsoft Authenticator o Authy.
                     </p>
 
                     <div>
